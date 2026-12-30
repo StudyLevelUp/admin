@@ -7,11 +7,13 @@ import { Button } from '@/ui/components/button';
 import { ConfirmDialog } from '@/ui/components/confirm-dialog';
 import { toast } from '@/ui/components/toaster';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { BadgeCheck, FileText, GraduationCap, X } from 'lucide-react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { FileText } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { QualificationStatusBadge } from '@/components/common/status-badges';
+import { TEXT_LINK } from '@/components/common/section';
+import { QualificationStatus } from '@/components/common/status';
 import { queryKeys } from '@/lib/query-keys';
+import { useDates } from '@/lib/use-dates';
 
 type Verdict = 'VERIFIED' | 'REJECTED';
 
@@ -36,7 +38,7 @@ export function QualificationCard({
   const tt = useTranslations('tutor');
   const tq = useTranslations('qualifications.types');
   const tc = useTranslations('common');
-  const format = useFormatter();
+  const { day } = useDates();
   const api = useApi();
   const queryClient = useQueryClient();
   const errorMessage = useErrorMessage();
@@ -80,89 +82,70 @@ export function QualificationCard({
   const headingId = `qualification-${q.id}`;
 
   return (
-    <article
-      aria-labelledby={headingId}
-      className="flex flex-col gap-3 rounded-control border border-border p-4"
-    >
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex min-w-0 gap-3">
-          <GraduationCap aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
-          <div className="flex min-w-0 flex-col">
-            <h3 id={headingId} className="font-semibold break-words">
-              {q.title}
-              {q.fieldOfStudy ? ` · ${q.fieldOfStudy}` : ''}
-            </h3>
-            <p className="text-sm text-text-muted">
-              {tq(q.qualificationType)} · {q.institution} · {years}
-            </p>
-          </div>
+    <article aria-labelledby={headingId} className="flex flex-col gap-3 px-5 py-4">
+      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <h3 id={headingId} className="font-medium break-words">
+            {[q.title, q.fieldOfStudy].filter(Boolean).join(', ')}
+          </h3>
+          <p className="text-sm text-text-muted">
+            {[tq(q.qualificationType), q.institution, years].join(', ')}
+          </p>
         </div>
-        <QualificationStatusBadge status={q.verificationStatus} />
+        <QualificationStatus status={q.verificationStatus} />
       </div>
       {q.description ? <p className="text-sm whitespace-pre-line">{q.description}</p> : null}
+      {q.verificationStatus === 'VERIFIED' && q.verifiedAt ? (
+        <p className="text-sm text-text-muted">{t('verifiedOn', { date: day(q.verifiedAt) })}</p>
+      ) : null}
 
-      <div className="flex flex-col gap-1.5">
-        <h4 className="text-sm font-medium text-text-muted">{t('documents')}</h4>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         {q.documents.length === 0 ? (
           <p className="text-sm text-text-muted">{t('noDocuments')}</p>
         ) : (
-          <ul className="flex flex-col gap-1">
+          <ul aria-label={t('documents')} className="flex min-w-0 flex-wrap gap-x-4">
             {q.documents.map((doc) => (
-              <li key={doc.id}>
+              <li key={doc.id} className="flex min-h-10 items-center gap-2 text-sm">
+                <FileText aria-hidden="true" className="size-4 shrink-0 text-text-muted" />
                 <a
                   href={doc.downloadUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-10 items-center gap-2 font-medium text-primary underline-offset-4 hover:underline"
+                  className={`${TEXT_LINK} break-all`}
                 >
-                  <FileText aria-hidden="true" className="size-4 shrink-0" />
-                  <span className="break-all">{doc.fileName}</span>
-                  <span className="text-sm font-normal text-text-muted" data-numeric>
-                    {fileSize(doc.sizeBytes)}
-                  </span>
+                  {doc.fileName}
                 </a>
+                <span className="text-text-muted" data-numeric>
+                  {fileSize(doc.sizeBytes)}
+                </span>
               </li>
             ))}
           </ul>
         )}
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
-        {q.verificationStatus === 'VERIFIED' && q.verifiedAt ? (
-          <span className="mr-auto inline-flex items-center gap-1.5 text-sm text-success">
-            <BadgeCheck aria-hidden="true" className="size-4" />
-            {t('verifiedOn', {
-              date: format.dateTime(new Date(q.verifiedAt), { dateStyle: 'medium' }),
-            })}
-          </span>
-        ) : (
-          <span className="mr-auto" />
-        )}
-        {q.verificationStatus !== 'REJECTED' ? (
-          <Button
-            variant="ghost"
-
-            disabled={verdict.isPending}
-            onClick={() => {
-              setConfirmReject(true);
-            }}
-          >
-            <X aria-hidden="true" className="size-4" />
-            {t('reject')}
-          </Button>
-        ) : null}
-        {q.verificationStatus !== 'VERIFIED' ? (
-          <Button
-            loading={verdict.isPending && verdict.variables === 'VERIFIED'}
-            disabled={verdict.isPending}
-            onClick={() => {
-              verdict.mutate('VERIFIED');
-            }}
-          >
-            <BadgeCheck aria-hidden="true" className="size-4" />
-            {t('verify')}
-          </Button>
-        ) : null}
+        <div className="ml-auto flex gap-2">
+          {q.verificationStatus !== 'REJECTED' ? (
+            <Button
+              variant="outline"
+              disabled={verdict.isPending}
+              onClick={() => {
+                setConfirmReject(true);
+              }}
+            >
+              {t('reject')}
+            </Button>
+          ) : null}
+          {q.verificationStatus !== 'VERIFIED' ? (
+            <Button
+              loading={verdict.isPending && verdict.variables === 'VERIFIED'}
+              disabled={verdict.isPending}
+              onClick={() => {
+                verdict.mutate('VERIFIED');
+              }}
+            >
+              {t('verify')}
+            </Button>
+          ) : null}
+        </div>
       </div>
 
       <ConfirmDialog

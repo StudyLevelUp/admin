@@ -5,9 +5,8 @@ import { useApi } from '@/api/core/react';
 import { FormAlert } from '@/shared/components/form-field';
 import { useErrorMessage } from '@/shared/lib/use-error-message';
 import { Button } from '@/ui/components/button';
-import { FieldMessage, Label, Textarea } from '@/ui/components/form-controls';
+import { FieldMessage, Label, RadioOption, Textarea } from '@/ui/components/form-controls';
 import { toast } from '@/ui/components/toaster';
-import { cn } from '@/ui/lib/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
@@ -24,7 +23,6 @@ const COMMENT_MAX = 2000;
  */
 export function DecisionPanel({ data }: { data: BackofficeCourseDto }) {
   const t = useTranslations('admin.review.decision');
-  const tc = useTranslations('common');
   const api = useApi();
   const queryClient = useQueryClient();
   const errorMessage = useErrorMessage();
@@ -90,79 +88,53 @@ export function DecisionPanel({ data }: { data: BackofficeCourseDto }) {
         <legend className="sr-only">{t('legend')}</legend>
         {DECISIONS.map((option) => {
           const blocked = option === 'APPROVED' && !readiness.ready;
-          const selected = decision === option;
           return (
-            <label
+            <RadioOption
               key={option}
-              className={cn(
-                'flex cursor-pointer gap-3 rounded-control border p-3 transition-colors',
-                selected
-                  ? option === 'REJECTED'
-                    ? 'border-danger bg-danger-soft/50'
-                    : 'border-primary bg-primary-soft/50'
-                  : 'border-border hover:border-border-strong',
-                blocked && 'cursor-not-allowed opacity-60',
-              )}
-            >
-              <input
-                type="radio"
-                name="decision"
-                value={option}
-                checked={selected}
-                disabled={blocked}
-                onChange={() => {
-                  setDecision(option);
-                  setCommentError(null);
-                }}
-                className="mt-1 size-4 shrink-0 accent-primary"
-              />
-              <span className="flex flex-col gap-0.5">
-                <span className="font-medium">{t(`options.${option}.label`)}</span>
-                <span className="text-sm text-text-muted">
-                  {blocked ? t('notReady') : hint(option)}
-                </span>
-              </span>
-            </label>
+              name="decision"
+              value={option}
+              checked={decision === option}
+              disabled={blocked}
+              onChange={() => {
+                setDecision(option);
+                setCommentError(null);
+              }}
+              label={t(`options.${option}.label`)}
+              hint={blocked ? t('notReady') : hint(option)}
+              className="rounded-control border border-border px-3.5 py-3 transition-colors hover:border-border-strong has-[:checked]:border-text"
+            />
           );
         })}
       </fieldset>
 
-      {decision ? (
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor={commentId}>
-            {t('comment')}
-            {needsComment ? null : (
-              <span className="font-normal text-text-muted"> ({tc('optional')})</span>
-            )}
-          </Label>
-          <Textarea
-            id={commentId}
-            rows={5}
-            maxLength={COMMENT_MAX}
-            value={comment}
-            aria-invalid={commentError ? true : undefined}
-            aria-describedby={
-              commentError ? `${commentId}-hint ${commentId}-error` : `${commentId}-hint`
-            }
-            onChange={(event) => {
-              setComment(event.target.value);
-              if (commentError) setCommentError(null);
-            }}
-          />
-          <p id={`${commentId}-hint`} className="text-sm text-text-muted">
-            {t('commentHint')}
-          </p>
-          {commentError ? (
-            <FieldMessage id={`${commentId}-error`} tone="error">
-              {commentError}
-            </FieldMessage>
-          ) : null}
-        </div>
-      ) : null}
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor={commentId}>{t('comment')}</Label>
+        <Textarea
+          id={commentId}
+          rows={4}
+          maxLength={COMMENT_MAX}
+          placeholder={t('commentExample')}
+          value={comment}
+          aria-invalid={commentError ? true : undefined}
+          aria-describedby={
+            commentError ? `${commentId}-hint ${commentId}-error` : `${commentId}-hint`
+          }
+          onChange={(event) => {
+            setComment(event.target.value);
+            if (commentError) setCommentError(null);
+          }}
+        />
+        {commentError ? (
+          <FieldMessage id={`${commentId}-error`} tone="error">
+            {commentError}
+          </FieldMessage>
+        ) : null}
+        <FieldMessage id={`${commentId}-hint`}>{t('commentHint')}</FieldMessage>
+      </div>
 
       <Button
         type="submit"
-        variant={decision === 'REJECTED' ? 'danger' : 'primary'}
+        variant={decision === 'REJECTED' ? 'danger' : 'highlight'}
         disabled={!decision}
         loading={send.isPending}
         fullWidth

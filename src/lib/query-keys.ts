@@ -14,4 +14,10 @@ export const queryKeys = {
   comingSoon: ['bo-coming-soon'] as const,
   quotes: ['bo-quotes'] as const,
   subjects: ['subjects'] as const,
+  orders: ['bo-orders'] as const,
+  order: (orderId: string) => ['bo-order', orderId] as const,
+  promoCodes: ['bo-promo-codes'] as const,
+  sales: (courseId: string) => ['bo-sales', courseId] as const,
+  publicCourses: ['public-courses'] as const,
+  pricing: (courseId: string) => ['course-pricing', courseId] as const,
 };

@@ -2,26 +2,30 @@
 
 import type { BackofficeTutorSummaryDto } from '@/api/core';
 import { Link } from '@/i18n/navigation';
-import { Badge } from '@/ui/components/badge';
-import { ChevronRight } from 'lucide-react';
-import { useFormatter, useTranslations } from 'next-intl';
-import { useTutorList } from '@/components/admin-queries';
+import { TutorAvatar } from '@/shared/components/tutor-avatar';
+import { Button } from '@/ui/components/button';
+import { useTranslations } from 'next-intl';
+import { useTutorList, useWaitingCounts } from '@/components/admin-queries';
 import { FilterTabs } from '@/components/common/filter-tabs';
 import { Pager } from '@/components/common/pager';
-import { EmptyLine, ListSkeleton, LoadError } from '@/components/common/query-states';
-import { TutorStatusBadge } from '@/components/common/status-badges';
+import { EmptyList, ListSkeleton, LoadError } from '@/components/common/query-states';
+import { CARD, ROWS, TABLE_BODY, TABLE_HEAD } from '@/components/common/section';
+import { TutorStatus } from '@/components/common/status';
 import { PageContainer, PageHeader } from '@/components/shell/page-header';
 import { TUTOR_FILTERS, type TutorFilter } from '@/lib/filters';
 import { routes } from '@/lib/routes';
+import { useDates } from '@/lib/use-dates';
 import { InviteDialog } from './invite-dialog';
 
 function Qualifications({ tutor }: { tutor: BackofficeTutorSummaryDto }) {
   const t = useTranslations('admin.tutors');
   return (
-    <span className="inline-flex flex-wrap items-center gap-2">
+    <span className="flex flex-col">
       <span data-numeric>{tutor.qualificationCount}</span>
       {tutor.pendingQualificationCount > 0 ? (
-        <Badge tone="warning">{t('toVerify', { count: tutor.pendingQualificationCount })}</Badge>
+        <span className="text-[0.8125rem] font-medium">
+          {t('toVerify', { count: tutor.pendingQualificationCount })}
+        </span>
       ) : null}
     </span>
   );
@@ -30,9 +34,20 @@ function Qualifications({ tutor }: { tutor: BackofficeTutorSummaryDto }) {
 /** Every tutor, filtered by approval status. Waiting tutors come oldest first. */
 export function TutorList({ filter, page }: { filter: TutorFilter; page: number }) {
   const t = useTranslations('admin');
-  const format = useFormatter();
+  const { day, daysSince, waited } = useDates();
   const tutors = useTutorList(filter, page);
-  const date = (value: string) => format.dateTime(new Date(value), { dateStyle: 'medium' });
+  const waiting = useWaitingCounts().tutors.count;
+  const joined = (tutor: BackofficeTutorSummaryDto) =>
+    daysSince(tutor.createdAt) === 0 ? waited(tutor.createdAt) : day(tutor.createdAt);
+  const open = (tutor: BackofficeTutorSummaryDto) => (
+    <Button asChild variant="outline">
+      <Link href={routes.tutor(tutor.id)} aria-label={t('tutors.open', { name: tutor.fullName })}>
+        {tutor.approvalStatus === 'PENDING' || tutor.pendingQualificationCount > 0
+          ? t('tutors.check')
+          : t('list.open')}
+      </Link>
+    </Button>
+  );
 
   return (
     <PageContainer>
@@ -46,109 +61,93 @@ export function TutorList({ filter, page }: { filter: TutorFilter; page: number 
         pathname={routes.tutors}
         param="status"
         current={filter}
-        tabs={TUTOR_FILTERS.map((value) => ({ value, label: t(`tutors.tabs.${value}`) }))}
+        tabs={TUTOR_FILTERS.map((value) => ({
+          value,
+          label: t(`tutors.tabs.${value}`),
+          count: value === 'PENDING' ? waiting : undefined,
+        }))}
       />
       {tutors.isPending ? (
         <ListSkeleton />
       ) : tutors.isError ? (
         <LoadError title={t('list.loadError')} onRetry={() => void tutors.refetch()} />
       ) : tutors.data.items.length === 0 ? (
-        <EmptyLine>{t(`tutors.empty.${filter}`)}</EmptyLine>
+        <EmptyList title={t(`tutors.empty.${filter}`)} />
       ) : (
         <>
           {/* Wide screens: a table the team can scan. */}
-          <div className="hidden overflow-hidden rounded-card border border-border bg-surface shadow-soft md:block">
+          <div className={`${CARD} hidden overflow-x-auto md:block`}>
             <table className="w-full text-left" aria-busy={tutors.isFetching}>
-              <thead className="border-b border-border bg-surface-muted/60 text-sm text-text-muted">
+              <thead className={TABLE_HEAD}>
                 <tr>
-                  <th scope="col" className="px-5 py-3 font-medium">
-                    {t('tutors.columns.tutor')}
-                  </th>
-                  <th scope="col" className="px-3 py-3 font-medium">
-                    {t('tutors.columns.joined')}
-                  </th>
-                  <th scope="col" className="px-3 py-3 font-medium">
-                    {t('tutors.columns.courses')}
-                  </th>
-                  <th scope="col" className="px-3 py-3 font-medium">
-                    {t('tutors.columns.qualifications')}
-                  </th>
-                  <th scope="col" className="px-3 py-3 font-medium">
-                    {t('tutors.columns.status')}
-                  </th>
-                  <th scope="col" className="w-10">
-                    <span className="sr-only">{t('tutors.open', { name: '' })}</span>
+                  <th scope="col">{t('tutors.columns.tutor')}</th>
+                  <th scope="col">{t('tutors.columns.joined')}</th>
+                  <th scope="col">{t('tutors.columns.courses')}</th>
+                  <th scope="col">{t('tutors.columns.qualifications')}</th>
+                  <th scope="col">{t('tutors.columns.status')}</th>
+                  <th scope="col">
+                    <span className="sr-only">{t('list.actions')}</span>
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
+              <tbody className={TABLE_BODY}>
                 {tutors.data.items.map((tutor) => (
-                  <tr
-                    key={tutor.id}
-                    className="relative transition-colors hover:bg-surface-muted/50"
-                  >
-                    <td className="px-5 py-3.5">
-                      {/* The name link covers the row, so the whole row opens the tutor. */}
-                      <Link
-                        href={routes.tutor(tutor.id)}
-                        className="font-medium after:absolute after:inset-0 after:content-['']"
-                      >
-                        {tutor.fullName}
-                      </Link>
-                      <p className="text-sm break-all text-text-muted">{tutor.email}</p>
+                  <tr key={tutor.id}>
+                    <td>
+                      <span className="flex items-center gap-3">
+                        <TutorAvatar name={tutor.fullName} photoUrl={null} size="xsm" />
+                        <span className="flex min-w-0 flex-col">
+                          <span className="font-medium break-words">{tutor.fullName}</span>
+                          <span className="text-[0.8125rem] break-all text-text-muted">
+                            {tutor.email}
+                          </span>
+                        </span>
+                      </span>
                     </td>
-                    <td className="px-3 py-3.5 text-text-muted">{date(tutor.createdAt)}</td>
-                    <td className="px-3 py-3.5" data-numeric>
-                      {tutor.courseCount}
-                    </td>
-                    <td className="px-3 py-3.5">
+                    <td>{joined(tutor)}</td>
+                    <td data-numeric>{tutor.courseCount}</td>
+                    <td>
                       <Qualifications tutor={tutor} />
                     </td>
-                    <td className="px-3 py-3.5">
-                      <TutorStatusBadge status={tutor.approvalStatus} />
+                    <td>
+                      <TutorStatus status={tutor.approvalStatus} />
                     </td>
-                    <td className="pr-4">
-                      <ChevronRight aria-hidden="true" className="size-4 text-text-muted" />
-                    </td>
+                    <td className="text-right">{open(tutor)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          {/* Phones: one card per tutor. */}
-          <ul className="flex flex-col gap-3 md:hidden">
+          {/* Phones: one row per tutor. */}
+          <ul className={`${ROWS} md:hidden`}>
             {tutors.data.items.map((tutor) => (
-              <li key={tutor.id}>
-                <Link
-                  href={routes.tutor(tutor.id)}
-                  className="flex flex-col gap-2 rounded-card border border-border bg-surface p-4 shadow-soft"
-                >
-                  <span className="flex items-start justify-between gap-3">
-                    <span className="font-medium">{tutor.fullName}</span>
-                    <TutorStatusBadge status={tutor.approvalStatus} />
+              <li key={tutor.id} className="flex flex-col gap-3 p-4">
+                <span className="flex items-center gap-3">
+                  <TutorAvatar name={tutor.fullName} photoUrl={null} size="xsm" />
+                  <span className="flex min-w-0 flex-col">
+                    <span className="font-medium break-words">{tutor.fullName}</span>
+                    <span className="text-sm break-all text-text-muted">{tutor.email}</span>
                   </span>
-                  <span className="text-sm break-all text-text-muted">{tutor.email}</span>
-                  <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-text-muted">
-                    <span>{t('tutor.joined', { date: date(tutor.createdAt) })}</span>
-                    <span>
-                      {t('tutors.columns.courses')}: {tutor.courseCount}
-                    </span>
-                  </span>
-                  {tutor.pendingQualificationCount > 0 ? (
-                    <Badge tone="warning" className="self-start">
-                      {t('tutors.toVerify', { count: tutor.pendingQualificationCount })}
-                    </Badge>
-                  ) : null}
-                </Link>
+                </span>
+                <span className="text-sm text-text-muted">
+                  {[
+                    t('tutor.joined', { date: day(tutor.createdAt) }),
+                    `${t('tutors.columns.courses')}: ${String(tutor.courseCount)}`,
+                    tutor.pendingQualificationCount > 0
+                      ? t('tutors.toVerify', { count: tutor.pendingQualificationCount })
+                      : null,
+                  ]
+                    .filter(Boolean)
+                    .join(', ')}
+                </span>
+                <span className="flex items-center justify-between gap-3">
+                  <TutorStatus status={tutor.approvalStatus} />
+                  {open(tutor)}
+                </span>
               </li>
             ))}
           </ul>
-          <Pager
-            pathname={routes.tutors}
-            query={{ status: filter }}
-            page={page}
-            totalPages={tutors.data.meta.totalPages}
-          />
+          <Pager pathname={routes.tutors} query={{ status: filter }} meta={tutors.data.meta} />
         </>
       )}
     </PageContainer>

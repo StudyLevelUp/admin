@@ -1,8 +1,8 @@
 {
-  "name": "sisu-admin",
+  "name": "elearner-admin",
   "version": "0.0.0",
   "private": true,
-  "description": "Uniwings Admin App (standalone Next.js app)",
+  "description": "eLearner Admin App (standalone Next.js app)",
   "type": "module",
   "packageManager": "pnpm@12.29.0",
   "engines": {

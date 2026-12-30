@@ -6,7 +6,6 @@ import { useApi } from '@/api/core/react';
 import { FormAlert, FormField } from '@/shared/components/form-field';
 import { subjectName } from '@/shared/lib/format';
 import { useErrorMessage } from '@/shared/lib/use-error-message';
-import { Badge } from '@/ui/components/badge';
 import { Button } from '@/ui/components/button';
 import { ConfirmDialog } from '@/ui/components/confirm-dialog';
 import {
@@ -19,13 +18,14 @@ import {
 import { Checkbox, Input, Select, Textarea } from '@/ui/components/form-controls';
 import { toast } from '@/ui/components/toaster';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { CalendarClock, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { useComingSoon, useSubjects } from '@/components/admin-queries';
-import { EmptyLine, ListSkeleton, LoadError } from '@/components/common/query-states';
+import { EmptyList, ListSkeleton, LoadError } from '@/components/common/query-states';
+import { ROWS } from '@/components/common/section';
 import { PageContainer, PageHeader } from '@/components/shell/page-header';
 import { queryKeys } from '@/lib/query-keys';
 import { ContentRow, movedIds } from './content-row';
@@ -259,6 +259,7 @@ export function ComingSoonPage() {
   const busy = reorder.isPending || toggle.isPending || remove.isPending;
   const add = (
     <Button
+      variant="highlight"
       onClick={() => {
         setEditing('new');
       }}
@@ -269,18 +270,17 @@ export function ComingSoonPage() {
   );
 
   return (
-    <PageContainer size="narrow">
+    <PageContainer>
       <PageHeader title={t('title')} description={t('intro')} actions={add} />
       {items.isPending ? (
         <ListSkeleton height="h-36" />
       ) : items.isError ? (
         <LoadError title={t('loadError')} onRetry={() => void items.refetch()} />
       ) : items.data.length === 0 ? (
-        <EmptyLine>{t('empty')}</EmptyLine>
+        <EmptyList drawing="book" title={t('empty')} />
       ) : (
         <>
-          <p className="text-sm text-text-muted">{tv('orderHint')}</p>
-          <ul aria-busy={busy} className="flex flex-col gap-3">
+          <ul aria-busy={busy} className={ROWS}>
             {items.data.map((item, index) => (
               <ContentRow
                 key={item.id}
@@ -289,6 +289,17 @@ export function ComingSoonPage() {
                 count={items.data.length}
                 isActive={item.isActive}
                 busy={busy}
+                note={
+                  item.expectedLaunch
+                    ? t('expected', {
+                        month: format.dateTime(new Date(`${item.expectedLaunch}T00:00:00Z`), {
+                          month: 'long',
+                          year: 'numeric',
+                          timeZone: 'UTC',
+                        }),
+                      })
+                    : t('noMonth')
+                }
                 onMove={(to) => {
                   reorder.mutate(
                     movedIds(
@@ -308,28 +319,16 @@ export function ComingSoonPage() {
                   setDeleting(item);
                 }}
               >
-                {item.subject ? (
-                  <Badge className="self-start">{subjectName(item.subject, locale)}</Badge>
-                ) : null}
-                <p className="font-semibold break-words">{item.title}</p>
-                {item.description ? (
-                  <p className="text-sm break-words text-text-muted">{item.description}</p>
-                ) : null}
-                {item.expectedLaunch ? (
-                  <p className="flex items-center gap-1.5 text-sm text-text-muted">
-                    <CalendarClock aria-hidden="true" className="size-4" />
-                    {t('expected', {
-                      month: format.dateTime(new Date(`${item.expectedLaunch}T00:00:00Z`), {
-                        month: 'long',
-                        year: 'numeric',
-                        timeZone: 'UTC',
-                      }),
-                    })}
-                  </p>
-                ) : null}
+                <p className="font-medium break-words">{item.title}</p>
+                <p className="text-sm break-words text-text-muted">
+                  {[item.subject ? subjectName(item.subject, locale) : null, item.description]
+                    .filter(Boolean)
+                    .join('. ')}
+                </p>
               </ContentRow>
             ))}
           </ul>
+          <p className="text-sm text-text-muted">{tv('orderHint')}</p>
         </>
       )}
 

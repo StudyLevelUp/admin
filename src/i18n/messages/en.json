@@ -113,7 +113,14 @@
       "CONFLICT": "Something changed meanwhile. Please try again.",
       "QUIZ_NOT_PUBLISHABLE": "This quiz isn't ready to publish yet. Fix the problems listed on the page first.",
       "QUIZ_HAS_ATTEMPTS": "Students have already taken this quiz, so it can't be deleted. Unpublish it instead.",
-      "QUIZ_QUESTION_LOCKED": "Students have already answered this question, so its answers can't be added, removed or changed. You can still fix their wording, or delete the question and add a new one."
+      "QUIZ_QUESTION_LOCKED": "Students have already answered this question, so its answers can't be added, removed or changed. You can still fix their wording, or delete the question and add a new one.",
+      "ORDER_NOT_PAYABLE": "This order can no longer take a payment.",
+      "PAYMENT_AMOUNT_MISMATCH": "The payment must be the full order total.",
+      "REFUND_NOT_ALLOWED": "This amount can't be refunded. Refresh the page and check what is left.",
+      "PERIOD_OVERLAP": "This course already has a sale on some of these days.",
+      "PROMO_CODE_IN_USE": "An order used this code, so it can't be deleted. Turn it off instead.",
+      "COURSE_IS_FREE": "This course is free.",
+      "UNIQUE_CONSTRAINT_VIOLATION": "This one already exists. Choose another."
     }
   },
   "footer": {
@@ -1851,7 +1858,7 @@
     "lead": "Video courses for the A/L, from verified Sri Lankan teachers."
   },
   "landing": {
-    "metaTitle": "Sisu: A/L video lessons and past-paper practice",
+    "metaTitle": "eLearner: A/L video lessons and past-paper practice",
     "metaDescription": "Learn A/L from verified Sri Lankan teachers through clear video lessons. Practise with past-paper questions after every lesson and track your progress through the syllabus.",
     "hero": {
       "title": "Master A/L, one lesson at a time.",
@@ -1864,14 +1871,14 @@
       "or": "or"
     },
     "stats": {
-      "label": "Sisu in numbers",
+      "label": "eLearner in numbers",
       "students": "students learning",
       "lessons": "video lessons",
       "questions": "past-paper questions",
       "teachers": "verified teachers"
     },
     "how": {
-      "title": "How Sisu works",
+      "title": "How eLearner works",
       "lead": "Three steps for every lesson: the same rhythm a good teacher follows in class.",
       "sample": "Sample",
       "stepsLabel": "Steps",
@@ -1925,7 +1932,7 @@
     "trust": {
       "title": "Made for the Sri Lankan A/L",
       "verifiedTitle": "Verified teachers",
-      "verifiedText": "Every teacher's degrees and teaching experience are checked by the Sisu team before their course goes live.",
+      "verifiedText": "Every teacher's degrees and teaching experience are checked by the eLearner team before their course goes live.",
       "syllabusTitle": "Follows the syllabus",
       "syllabusText": "Units and topics are mapped to the A/L syllabus, so you always know where a lesson fits.",
       "languageTitle": "Sinhala first",
@@ -1935,7 +1942,7 @@
     },
     "faq": {
       "title": "Questions students ask",
-      "freeQ": "Is Sisu free?",
+      "freeQ": "Is eLearner free?",
       "freeA": "Yes. Every course is free during the pilot. No card or payment details are needed.",
       "accountQ": "Do I need an account?",
       "accountA": "You can browse courses and watch free preview lessons without one. Create a free account to enrol, track your progress and take quizzes.",
@@ -1944,7 +1951,7 @@
       "teachersQ": "Who are the teachers?",
       "teachersA": "Experienced Sri Lankan A/L teachers. You can read each teacher's profile and checked qualifications before you enrol.",
       "deviceQ": "Can I study on my phone?",
-      "deviceA": "Yes. Sisu works in the browser on phones, tablets and computers. There is nothing to install."
+      "deviceA": "Yes. eLearner works in the browser on phones, tablets and computers. There is nothing to install."
     },
     "cta": {
       "title": "Your next lesson is free.",
@@ -1966,54 +1973,46 @@
         "reports": "Problem reports",
         "feedback": "Feedback",
         "comingSoon": "Coming soon",
-        "quotes": "Quotes"
+        "quotes": "Quotes",
+        "orders": "Orders",
+        "discounts": "Discounts"
       },
       "waiting": "{count} waiting",
-      "goToDashboard": "Go to dashboard"
+      "goToDashboard": "Go to dashboard",
+      "groups": {
+        "money": "Money",
+        "approve": "Approve",
+        "students": "From students",
+        "home": "Home page"
+      }
     },
     "login": {
       "metaTitle": "Sign in",
-      "title": "Sign in to {app}",
-      "subtitle": "For the Sisu team only.",
-      "footer": "Admin accounts are created by the team. Ask a team member if you need access.",
-      "rememberMe": "Stay signed in on this device"
+      "title": "Sign in",
+      "subtitle": "For the eLearner team only.",
+      "footer": "The team makes admin accounts. Ask a team member if you need one.",
+      "rememberMe": "Stay signed in on this device",
+      "submit": "Sign in"
     },
     "list": {
       "previous": "Previous",
       "next": "Next",
       "pages": "Pages",
-      "pageOf": "Page {page} of {total}",
-      "loadError": "We couldn't load this list."
-    },
-    "dashboard": {
-      "metaTitle": "Dashboard",
-      "greeting": "Hello, {name}",
-      "greetingNoName": "Hello",
-      "intro": "Here's what is waiting for the team.",
-      "allClear": "Nothing is waiting. Everything is up to date.",
-      "tiles": {
-        "tutors": "Tutors to approve",
-        "courses": "Courses to review",
-        "qualifications": "Qualifications to verify",
-        "reports": "Open problem reports"
-      },
-      "tileError": "Couldn't load",
-      "queueTitle": "Oldest course submissions",
-      "queueEmpty": "No courses are waiting for review.",
-      "tutorsTitle": "Tutors waiting for approval",
-      "tutorsEmpty": "No tutors are waiting for approval.",
-      "viewAll": "View all",
-      "waitingSince": "Waiting since {date}"
+      "loadError": "We couldn't load this list.",
+      "range": "{from} to {to} of {total}",
+      "total": "{count} in total",
+      "open": "Open",
+      "actions": "Actions"
     },
     "tutorStatus": {
-      "PENDING": "Waiting for approval",
+      "PENDING": "Waiting",
       "APPROVED": "Approved",
       "SUSPENDED": "Suspended"
     },
     "tutors": {
       "metaTitle": "Tutors",
       "title": "Tutors",
-      "intro": "Approve new tutors, verify their qualifications and suspend accounts when needed.",
+      "intro": "Approve new tutors and check their qualifications.",
       "tabs": {
         "PENDING": "Waiting",
         "APPROVED": "Approved",
@@ -2028,7 +2027,7 @@
         "qualifications": "Qualifications",
         "status": "Status"
       },
-      "toVerify": "{count} to verify",
+      "toVerify": "{count} to check",
       "open": "Open {name}",
       "empty": {
         "PENDING": "No tutors are waiting for approval.",
@@ -2039,24 +2038,24 @@
       "invite": {
         "button": "Invite a tutor",
         "title": "Invite a tutor",
-        "text": "We create a sign-up link for this email address. Send it to the tutor yourself. It works once.",
-        "email": "Tutor's email address",
-        "submit": "Create invitation",
+        "text": "We make a sign-up link. You send it to the tutor.",
+        "email": "Tutor's email",
+        "submit": "Create link",
         "doneTitle": "Invitation ready",
-        "doneText": "Send this link to {email}. It works once and expires on {date}.",
+        "doneText": "Send this link to {email}. It works once, until {date}.",
         "link": "Invitation link",
         "copy": "Copy link",
         "copied": "Link copied.",
         "copyFailed": "Couldn't copy. Select the link and copy it yourself.",
-        "another": "Invite another tutor",
+        "another": "Invite another",
         "done": "Done"
-      }
+      },
+      "check": "Check"
     },
     "tutor": {
       "loadError": "We couldn't load this tutor.",
       "joined": "Joined {date}",
       "approvedOn": "Approved on {date}",
-      "back": "All tutors",
       "actions": {
         "approve": "Approve tutor",
         "reinstate": "Reinstate tutor",
@@ -2109,39 +2108,34 @@
         "rejectText": "Students won't see a verified badge for it, and the tutor sees that it wasn't verified. You can verify it later.",
         "verified": "Qualification verified.",
         "rejected": "Qualification marked as not verified."
-      }
+      },
+      "waitingTitle": "Waiting for your approval",
+      "waitingText": "After approval, {name} can send courses for review.",
+      "toCheck": "{count} to check",
+      "noCoursesText": "Courses show here when this tutor starts one."
     },
     "queue": {
       "metaTitle": "Course reviews",
       "title": "Course reviews",
-      "intro": "Courses that tutors submitted for review, oldest first.",
-      "columns": {
-        "course": "Course",
-        "tutor": "Tutor",
-        "submitted": "Submitted"
-      },
+      "intro": "Courses that tutors sent for review. The oldest is first.",
       "update": "Update to a published course",
       "newCourse": "New course",
-      "tutorNotApproved": "Tutor not approved",
+      "tutorNotApproved": "Tutor is not approved yet",
       "review": "Review {title}",
       "emptyTitle": "No courses to review",
-      "emptyText": "When a tutor submits a course, it appears here."
+      "emptyText": "When a tutor sends a course, it shows here.",
+      "sent": "Sent {date}",
+      "reviewShort": "Review"
     },
     "review": {
       "loadError": "We couldn't load this course.",
-      "back": "All course reviews",
-      "by": "By {name}",
-      "tutorProfile": "Tutor profile",
       "sections": {
         "decision": "Your decision",
         "readiness": "Checklist",
-        "details": "Course details",
-        "curriculum": "Curriculum",
-        "history": "Review history"
+        "details": "Details",
+        "curriculum": "Lessons",
+        "history": "Before this"
       },
-      "update": "This course is already published. The tutor submitted changes.",
-      "readinessPassed": "Every check passed.",
-      "readinessFailed": "{count, plural, one {# check} other {# checks}} not passed",
       "fields": {
         "subject": "Subject",
         "medium": "Medium",
@@ -2163,13 +2157,17 @@
       "curriculum": {
         "empty": "No lessons yet.",
         "lessons": "{count, plural, one {# lesson} other {# lessons}}",
-        "free": "Free preview",
+        "free": "Free",
         "draft": "Draft",
         "noVideo": "No video",
         "play": "Play {title}",
         "quizzes": "{count, plural, one {# quiz} other {# quizzes}}",
         "questions": "{count, plural, one {# past-paper question} other {# past-paper questions}}",
-        "files": "{count, plural, one {# file} other {# files}}"
+        "files": "{count, plural, one {# file} other {# files}}",
+        "unit": "Unit {number}. {title}",
+        "units": "{count, plural, one {# unit} other {# units}}",
+        "hours": "{hours} h {minutes} min",
+        "minutes": "{minutes} min"
       },
       "player": {
         "label": "Lesson video",
@@ -2181,12 +2179,12 @@
         "options": {
           "APPROVED": {
             "label": "Approve and publish",
-            "hint": "Students can find it and enrol straight away.",
-            "hintUpdate": "Students see the updated course straight away."
+            "hint": "Students can find it and join at once.",
+            "hintUpdate": "Students see the new version at once."
           },
           "CHANGES_REQUESTED": {
-            "label": "Request changes",
-            "hint": "The tutor reads your comment, makes the changes and submits again."
+            "label": "Ask for changes",
+            "hint": "The tutor reads your comment and sends it again."
           },
           "REJECTED": {
             "label": "Reject",
@@ -2196,31 +2194,41 @@
         },
         "notReady": "Approve becomes available when every check passes.",
         "comment": "Comment for the tutor",
-        "commentHint": "Say what to change and where. The tutor sees this comment.",
+        "commentHint": "Needed when you ask for changes or reject. The tutor sees it.",
         "commentRequired": "Write a comment for the tutor.",
         "submit": "Send decision",
         "done": {
           "APPROVED": "Course published.",
           "CHANGES_REQUESTED": "Changes requested.",
           "REJECTED": "Course rejected."
-        }
+        },
+        "commentExample": "Say what to change, and where"
       },
       "history": {
         "empty": "No submissions yet.",
-        "submitted": "Submitted {date}",
+        "submitted": "Sent {date}",
         "pending": "Waiting for a decision",
         "decided": "{decision}, {date}",
         "decision": {
           "APPROVED": "Approved and published",
-          "CHANGES_REQUESTED": "Changes requested",
+          "CHANGES_REQUESTED": "Changes asked",
           "REJECTED": "Rejected"
         }
-      }
+      },
+      "by": "By <link>{name}</link>",
+      "newBy": "New course by <link>{name}</link>",
+      "updateBy": "Update to a published course by <link>{name}</link>",
+      "tutorIs": "Tutor:",
+      "noPreview": "No preview video",
+      "passed": "Passed",
+      "notPassed": "Not passed",
+      "passedOf": "{passed} of {count} passed",
+      "ratingValue": "{rating} from {count, plural, one {# rating} other {# ratings}}"
     },
     "reviews": {
       "metaTitle": "Student reviews",
       "title": "Student reviews",
-      "intro": "Hide reviews that break the rules. A hidden review leaves the course page and the course rating.",
+      "intro": "Hide a review only when it breaks the rules. It leaves the course page and the rating.",
       "tabs": {
         "visible": "Visible",
         "hidden": "Hidden",
@@ -2228,15 +2236,15 @@
       },
       "filterLabel": "Show reviews",
       "rating": "{rating} out of 5",
-      "noComment": "Rating only, no comment.",
+      "noComment": "Stars only, no words.",
       "tutorReply": "Tutor's reply",
-      "hiddenOn": "Hidden on {date}",
+      "hiddenOn": "Hidden {date}",
       "reason": "Reason: {reason}",
       "hide": "Hide",
       "show": "Show again",
       "hideTitle": "Hide this review?",
-      "hideText": "It leaves the course page and the rating is recalculated. You can show it again later.",
-      "reasonLabel": "Reason (only the team sees this)",
+      "hideText": "It leaves the course page and the rating changes. You can show it again later.",
+      "reasonLabel": "Reason",
       "reasonRequired": "Write a reason.",
       "hideConfirm": "Hide review",
       "hidden": "Review hidden.",
@@ -2245,12 +2253,14 @@
         "visible": "No reviews yet.",
         "hidden": "No hidden reviews.",
         "all": "No reviews yet."
-      }
+      },
+      "reasonHint": "Only the team sees this.",
+      "reasonExample": "For example: advertising"
     },
     "reports": {
       "metaTitle": "Problem reports",
       "title": "Problem reports",
-      "intro": "Problems students reported in lessons and questions. Tutors also see the reports for their own courses.",
+      "intro": "Problems students found in lessons and questions. The tutor sees them too.",
       "tabs": {
         "OPEN": "Open",
         "IN_REVIEW": "In review",
@@ -2273,12 +2283,13 @@
         "RESOLVED": "No resolved reports.",
         "DISMISSED": "No dismissed reports.",
         "ALL": "No reports yet."
-      }
+      },
+      "more": "More actions"
     },
     "feedback": {
       "metaTitle": "Feedback",
       "title": "Feedback",
-      "intro": "What students and tutors told us about the pilot.",
+      "intro": "What students and tutors told us about eLearner.",
       "tabs": {
         "ALL": "All",
         "STUDENT": "Students",
@@ -2302,24 +2313,26 @@
       "hide": "Hide from students",
       "show": "Show to students",
       "delete": "Delete",
-      "hiddenBadge": "Hidden from students",
       "shownToast": "Students can see it now.",
       "hiddenToast": "Hidden from students.",
       "deletedToast": "Deleted.",
-      "orderHint": "Students see these in this order. Use the arrows to move one.",
+      "orderHint": "Students see them in this order. Changes show within a minute.",
       "reachNote": "Students see changes within a minute.",
       "showToStudents": "Show to students",
       "required": "Write at least 2 characters.",
       "tooLong": "Use {max} characters or fewer.",
-      "counter": "{count} / {max}"
+      "counter": "{count} / {max}",
+      "visible": "Students see it",
+      "hidden": "Hidden",
+      "actionsFor": "Actions for {name}"
     },
     "comingSoon": {
       "metaTitle": "Coming soon",
       "title": "Coming soon",
-      "intro": "Courses and subjects you announce before they are ready. Students see them on the home page and in the course list.",
-      "add": "Add item",
-      "addTitle": "Add a coming-soon item",
-      "editTitle": "Edit coming-soon item",
+      "intro": "Courses you announce before they are ready. Students see them on Home and Courses.",
+      "add": "Add a course",
+      "addTitle": "Add a coming-soon course",
+      "editTitle": "Edit coming-soon course",
       "added": "Added. Students will see it soon.",
       "saved": "Saved.",
       "empty": "Nothing announced yet. Add a course or subject that's on its way.",
@@ -2335,13 +2348,14 @@
         "description": "Short description",
         "month": "Expected month",
         "monthHint": "Students see it as \"Expected February 2027\"."
-      }
+      },
+      "noMonth": "No month yet"
     },
     "quotes": {
       "metaTitle": "Quotes",
-      "title": "Motivational quotes",
-      "intro": "Short lines that encourage students, shown on the home page and when a course search finds nothing.",
-      "add": "Add quote",
+      "title": "Quotes",
+      "intro": "Short lines that encourage students, on Home and when a search finds nothing.",
+      "add": "Add a quote",
       "addTitle": "Add a quote",
       "editTitle": "Edit quote",
       "added": "Added. Students will see it soon.",
@@ -2353,8 +2367,8 @@
       "deleteTitle": "Delete this quote?",
       "deleteText": "Students will no longer see it. To bring it back later, hide it instead.",
       "placement": {
-        "BOTH": "Home page and empty searches",
-        "HOME": "Home page only",
+        "BOTH": "Home and empty searches",
+        "HOME": "Home only",
         "EMPTY_STATE": "Empty searches only"
       },
       "fields": {
@@ -2363,11 +2377,264 @@
         "attributionHint": "A name, or leave empty.",
         "placement": "Where students see it"
       }
+    },
+    "dates": {
+      "today": "Today",
+      "days": "{count, plural, one {# day} other {# days}}"
+    },
+    "dashboard": {
+      "metaTitle": "Dashboard",
+      "greeting": {
+        "morning": "Good morning",
+        "afternoon": "Good afternoon",
+        "evening": "Good evening"
+      },
+      "greetingName": "{greeting}, {name}",
+      "intro": "Here is what waits for the team.",
+      "waiting": "{count, plural, one {# thing is} other {# things are}} waiting for the team.",
+      "allClear": "Nothing is waiting. Everything is done.",
+      "longest": "{count, plural, =0 {Waiting longest, since today} one {Waiting longest, # day} other {Waiting longest, # days}}",
+      "newBy": "New course by {name}.",
+      "updateBy": "Update to a published course by {name}.",
+      "allChecks": "All {count} checks passed.",
+      "someChecks": "{passed} of {count} checks passed.",
+      "reviewCourse": "Review course",
+      "tutorWaits": "New tutor, waiting for approval.",
+      "checkTutor": "Check tutor",
+      "cells": {
+        "orders": "Orders to be paid",
+        "courses": "Courses to review",
+        "tutors": "Tutors to approve",
+        "qualifications": "Qualifications to check",
+        "reports": "Open problem reports"
+      },
+      "cellError": "Couldn't load",
+      "seeAll": "See all",
+      "ordersTitle": "Orders waiting for payment",
+      "ordersEmpty": "No orders are waiting for payment.",
+      "payBy": "Pay by {date}",
+      "coursesTitle": "Courses waiting for review",
+      "coursesEmpty": "No courses are waiting for review.",
+      "tutorsTitle": "New tutors",
+      "tutorsEmpty": "No tutors are waiting for approval.",
+      "toCheck": "{count, plural, =0 {no qualifications to check} one {# qualification to check} other {# qualifications to check}}"
+    },
+    "orders": {
+      "title": "Orders",
+      "intro": "When a student's money arrives, record it here. The course opens for them at once.",
+      "number": "Order number",
+      "find": "Find",
+      "filterLabel": "Show orders",
+      "tabs": {
+        "PENDING": "Waiting for payment",
+        "PAID": "Paid",
+        "CANCELLED": "Cancelled",
+        "REFUNDED": "Refunded",
+        "ALL": "All"
+      },
+      "status": {
+        "PENDING": "Waiting",
+        "PAID": "Paid",
+        "FAILED": "Failed",
+        "CANCELLED": "Cancelled",
+        "REFUNDED": "Refunded"
+      },
+      "columns": {
+        "order": "Order",
+        "student": "Student",
+        "course": "Course",
+        "total": "Total",
+        "status": "Status"
+      },
+      "payBy": "Pay by {date}",
+      "recordPayment": "Record payment",
+      "openOrder": "Open order #{id}",
+      "empty": {
+        "PENDING": "No orders are waiting for payment",
+        "PAID": "No paid orders yet",
+        "CANCELLED": "No cancelled orders",
+        "REFUNDED": "No refunded orders",
+        "ALL": "No orders yet"
+      },
+      "emptyText": "When a student orders a course, it shows here.",
+      "orderTitle": "Order #{id}",
+      "placed": "Placed {date}",
+      "loadError": "We couldn't load this order.",
+      "missingTitle": "There is no order with this number",
+      "missingText": "Check the number with the student.",
+      "copyNumber": "Copy order number",
+      "copied": "Order number copied.",
+      "copyFailed": "Couldn't copy the number.",
+      "waitingFor": "Waiting for {total}",
+      "closesOn": "The order closes on {date} if no payment is recorded.",
+      "paidLate": "The time to pay ended on {date}. You can still record a payment.",
+      "openCourse": "Open course",
+      "examYear": "{year} A/L",
+      "payments": "Payments and refunds",
+      "noPayments": "Nothing paid yet",
+      "noPaymentsText": "Each payment shows here with its date and reference.",
+      "payment": {
+        "INITIATED": "{amount} started",
+        "SUCCEEDED": "{amount} received",
+        "FAILED": "{amount} failed"
+      },
+      "withReference": "reference {value}",
+      "refundButton": "Refund",
+      "refunded": "{amount} refunded",
+      "refundReason": "Reason: {reason}",
+      "refundBy": "Refunded by {name}",
+      "amountTitle": "Amount",
+      "price": "Price",
+      "sale": "Sale",
+      "promo": "Promo code {code}",
+      "provider": {
+        "BANK_TRANSFER": "Bank transfer",
+        "MANUAL": "Cash or other",
+        "PAYHERE": "PayHere",
+        "CARD": "Card"
+      },
+      "record": {
+        "title": "Record a payment",
+        "for": "Order #{id}, {name}",
+        "how": "How did they pay?",
+        "amount": "Amount (LKR)",
+        "reference": "Reference",
+        "amountError": "It must be the full total, {total}.",
+        "note": "The full total is {total}. After this, the course opens for {name}.",
+        "submit": "Record payment",
+        "done": "Payment recorded. The course is open for {name}."
+      },
+      "refund": {
+        "title": "Refund a payment",
+        "amount": "Amount (LKR)",
+        "reference": "Reference",
+        "reason": "Reason",
+        "reasonHint": "Only the team sees this.",
+        "reasonExample": "For example: paid two times",
+        "amountError": "Write an amount up to {max}.",
+        "reasonError": "Write a reason.",
+        "closes": "Everything they paid goes back, so the course closes for {name}. Send the money yourself; this only records it.",
+        "keeps": "The student keeps the course. Send the money yourself; this only records it.",
+        "submit": "Refund",
+        "submitAmount": "Refund {amount}",
+        "done": "Refund of {amount} recorded."
+      },
+      "nothingToPay": "Nothing to pay. The promo code covered the full price.",
+      "nothingPaid": "Nothing was paid"
+    },
+    "discounts": {
+      "title": "Discounts",
+      "intro": "Promo codes students type when they buy, and sales on one course.",
+      "tabsLabel": "Discounts",
+      "tabs": {
+        "codes": "Promo codes",
+        "sales": "Course sales"
+      },
+      "search": "Search codes",
+      "noMatch": "No code matches \"{search}\"",
+      "noCodes": "No promo codes yet",
+      "noCodesText": "Make one and give it to students.",
+      "columns": {
+        "code": "Code",
+        "discount": "Discount",
+        "for": "For",
+        "dates": "Dates",
+        "used": "Used",
+        "status": "Status"
+      },
+      "off": "{amount} off",
+      "forAll": "All courses",
+      "forCourses": "{count, plural, one {# course} other {# courses}}",
+      "forTutor": "{name}'s courses",
+      "forOneTutor": "One tutor's courses",
+      "fromTo": "{from} to {to}",
+      "from": "From {date}",
+      "endedOn": "Ended {date}",
+      "noEndDate": "No end date",
+      "usedOf": "{used} of {max}",
+      "usedNoLimit": "{used}, no limit",
+      "state": {
+        "on": "On",
+        "later": "Starts later",
+        "ended": "Ended",
+        "used": "Used up",
+        "off": "Off"
+      },
+      "saleState": {
+        "running": "Running",
+        "later": "Starts later",
+        "ended": "Ended"
+      },
+      "actionsFor": "Actions for {name}",
+      "turnOn": "Turn on",
+      "turnOff": "Turn off",
+      "turnedOn": "{code} is on.",
+      "turnedOff": "{code} is off. Students can't use it now.",
+      "newCode": "New promo code",
+      "editCode": "Edit {code}",
+      "createCode": "Create code",
+      "codeAdded": "{code} is ready.",
+      "codeSaved": "{code} saved.",
+      "deleteCodeTitle": "Delete {code}?",
+      "deleteCodeText": "Nobody has used it. This can't be undone.",
+      "course": "Course",
+      "normalPrice": "Normal price {price}. A course can have one sale at a time.",
+      "courseIsFree": "This course is free, so it can't go on sale.",
+      "noCourses": "No published courses yet",
+      "noSales": "No sales on this course",
+      "noSalesText": "Add one, and students see the lower price on those days.",
+      "addSale": "Add a sale",
+      "addSaleSubmit": "Add sale",
+      "editSale": "Edit sale",
+      "saleAdded": "Sale added.",
+      "saleSaved": "Sale saved.",
+      "unnamedSale": "Sale",
+      "salePrice": "price {price}",
+      "willPay": "Students will pay <strong>{price}</strong>.",
+      "deleteSaleTitle": "Delete this sale?",
+      "deleteSaleText": "If it is running, the normal price comes back at once.",
+      "fields": {
+        "code": "Code",
+        "codeHint": "Students type this when they buy.",
+        "codeError": "Use 3 to 40 letters, numbers, - or _.",
+        "note": "Note for the team",
+        "discount": "Discount",
+        "percent": "Percent",
+        "fixed": "Amount in LKR",
+        "muchPercent": "How much (%)",
+        "muchFixed": "How much (LKR)",
+        "percentError": "Write a number from 1 to 100.",
+        "fixedError": "Write an amount in rupees.",
+        "reach": "Which courses",
+        "reachAll": "All courses",
+        "reachTutor": "All courses of one tutor",
+        "reachCourses": "Courses I choose",
+        "tutor": "Tutor",
+        "chooseTutor": "Choose a tutor",
+        "tutorError": "Choose a tutor.",
+        "courses": "Courses, {count} chosen",
+        "coursesError": "Choose at least one course.",
+        "coursesLoadError": "We couldn't load the courses.",
+        "hiddenCourse": "Course {id}, not published now",
+        "starts": "Starts",
+        "ends": "Ends",
+        "noEnd": "Empty: no end",
+        "dateError": "Choose a day.",
+        "endError": "It must be on or after the start.",
+        "total": "Total uses",
+        "noLimit": "Empty: no limit",
+        "countError": "Write a whole number, or leave it empty.",
+        "each": "Uses for one student",
+        "eachError": "Write a number from 1 to 100.",
+        "onSaleToo": "Also works on courses that are on sale",
+        "saleName": "Name",
+        "saleNameHint": "Students see it, for example: New year sale"
+      }
     }
   },
   "feedbackPrompt": {
-    "title": "Sisu is new. How is it going for you?",
-    "text": "A few words about what helps and what gets in the way make Sisu better for every A/L student.",
+    "title": "eLearner is new. How is it going for you?",
+    "text": "A few words about what helps and what gets in the way make eLearner better for every A/L student.",
     "send": "Send feedback",
     "later": "Not now"
   }

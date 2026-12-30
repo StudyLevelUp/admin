@@ -2,14 +2,14 @@
 
 import { Button } from '@/ui/components/button';
 import { Skeleton } from '@/ui/components/skeleton';
-import { ErrorState } from '@/ui/components/states';
+import { EmptyState, ErrorState, type StateDrawing } from '@/ui/components/states';
 import { useTranslations } from 'next-intl';
 
 /** Placeholder rows while a list loads. */
-export function ListSkeleton({ rows = 4, height = 'h-20' }: { rows?: number; height?: string }) {
+export function ListSkeleton({ rows = 4, height = 'h-16' }: { rows?: number; height?: string }) {
   const tc = useTranslations('common');
   return (
-    <div role="status" aria-label={tc('loading')} className="flex flex-col gap-3">
+    <div role="status" aria-label={tc('loading')} className="flex flex-col gap-2">
       {Array.from({ length: rows }, (_, index) => (
         <Skeleton key={index} className={`${height} w-full rounded-card`} />
       ))}
@@ -23,11 +23,15 @@ export function LoadError({ title, onRetry }: { title: string; onRetry: () => vo
   return <ErrorState title={title} action={<Button onClick={onRetry}>{tc('retry')}</Button>} />;
 }
 
-/** A quiet line for an empty list or section. */
-export function EmptyLine({ children }: { children: string }) {
-  return (
-    <p className="rounded-card border border-dashed border-border-strong bg-surface px-5 py-8 text-center text-text-muted">
-      {children}
-    </p>
-  );
+/** An empty list: a small drawing and one sentence. */
+export function EmptyList({
+  title,
+  text,
+  drawing = 'topics',
+}: {
+  title: string;
+  text?: string;
+  drawing?: StateDrawing;
+}) {
+  return <EmptyState drawing={drawing} title={title} description={text} />;
 }

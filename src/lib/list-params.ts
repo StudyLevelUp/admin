@@ -14,3 +14,9 @@ export function choiceParam<T extends string>(
   const raw = Array.isArray(value) ? value[0] : value;
   return allowed.find((item) => item === raw) ?? fallback;
 }
+
+/** A short search text from a query value, or an empty string. */
+export function textParam(value: string | string[] | undefined, max = 100): string {
+  const raw = Array.isArray(value) ? value[0] : value;
+  return (raw ?? '').trim().slice(0, max);
+}

@@ -1,22 +1,21 @@
 'use client';
 
 import { Link } from '@/i18n/navigation';
-import { Badge } from '@/ui/components/badge';
-import { EmptyState } from '@/ui/components/states';
-import { ChevronRight, TriangleAlert } from 'lucide-react';
-import { useFormatter, useNow, useTranslations } from 'next-intl';
+import { Button } from '@/ui/components/button';
+import { TriangleAlert } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useSubmissions } from '@/components/admin-queries';
 import { Pager } from '@/components/common/pager';
-import { ListSkeleton, LoadError } from '@/components/common/query-states';
+import { EmptyList, ListSkeleton, LoadError } from '@/components/common/query-states';
+import { ROWS } from '@/components/common/section';
 import { PageContainer, PageHeader } from '@/components/shell/page-header';
 import { routes } from '@/lib/routes';
+import { useDates } from '@/lib/use-dates';
 
 /** Courses waiting for a decision, oldest first (the API's order). */
 export function ReviewQueue({ page }: { page: number }) {
   const t = useTranslations('admin');
-  const format = useFormatter();
-  // Tick each minute so "2 hours ago" stays true while the queue is open.
-  const now = useNow({ updateInterval: 60_000 });
+  const { day, waited } = useDates();
   const submissions = useSubmissions(page);
 
   return (
@@ -27,57 +26,49 @@ export function ReviewQueue({ page }: { page: number }) {
       ) : submissions.isError ? (
         <LoadError title={t('list.loadError')} onRetry={() => void submissions.refetch()} />
       ) : submissions.data.items.length === 0 ? (
-        <EmptyState title={t('queue.emptyTitle')} description={t('queue.emptyText')} />
+        <EmptyList title={t('queue.emptyTitle')} text={t('queue.emptyText')} />
       ) : (
         <>
-          <ul
-            aria-busy={submissions.isFetching}
-            className="flex flex-col divide-y divide-border overflow-hidden rounded-card border border-border bg-surface shadow-soft"
-          >
-            {submissions.data.items.map((item) => {
-              const submitted = new Date(item.submittedAt);
-              return (
-                <li key={item.submissionId}>
-                  <Link
-                    href={routes.course(item.courseId)}
-                    aria-label={t('queue.review', { title: item.title })}
-                    className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-surface-muted/60"
-                  >
-                    <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-                      <span className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold break-words">{item.title}</span>
-                        <Badge tone={item.wasPublished ? 'primary' : 'neutral'}>
-                          {item.wasPublished ? t('queue.update') : t('queue.newCourse')}
-                        </Badge>
-                      </span>
-                      <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-text-muted">
-                        <span>{t('review.by', { name: item.tutorDisplayName })}</span>
-                        <span>
-                          {t('dashboard.waitingSince', {
-                            date: format.dateTime(submitted, { dateStyle: 'medium' }),
-                          })}{' '}
-                          ({format.relativeTime(submitted, now)})
-                        </span>
-                        {item.tutorApprovalStatus !== 'APPROVED' ? (
-                          <span className="inline-flex items-center gap-1 font-medium text-warning">
-                            <TriangleAlert aria-hidden="true" className="size-4" />
-                            {t('queue.tutorNotApproved')}
-                          </span>
-                        ) : null}
-                      </span>
+          <ul aria-busy={submissions.isFetching} className={ROWS}>
+            {submissions.data.items.map((item, index) => (
+              <li
+                key={item.submissionId}
+                className="flex flex-col gap-x-6 gap-y-3 px-5 py-4 md:flex-row md:items-center"
+              >
+                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="font-medium break-words">{item.title}</span>
+                  <span className="text-sm text-text-muted">{item.tutorDisplayName}</span>
+                  {item.tutorApprovalStatus !== 'APPROVED' ? (
+                    <span className="inline-flex items-center gap-1.5 text-sm text-warning">
+                      <TriangleAlert aria-hidden="true" className="size-4 shrink-0" />
+                      {t('queue.tutorNotApproved')}
                     </span>
-                    <ChevronRight aria-hidden="true" className="size-5 shrink-0 text-text-muted" />
-                  </Link>
-                </li>
-              );
-            })}
+                  ) : null}
+                </div>
+                <span className="text-sm md:w-48">
+                  {item.wasPublished ? t('queue.update') : t('queue.newCourse')}
+                </span>
+                <div className="flex items-center justify-between gap-6">
+                  <span className="flex flex-col md:w-36">
+                    <span className="font-medium">{waited(item.submittedAt)}</span>
+                    <span className="text-sm text-text-muted">
+                      {t('queue.sent', { date: day(item.submittedAt) })}
+                    </span>
+                  </span>
+                  {/* The oldest one first: it is the yellow button of the page. */}
+                  <Button asChild variant={index === 0 && page === 1 ? 'highlight' : 'outline'}>
+                    <Link
+                      href={routes.course(item.courseId)}
+                      aria-label={t('queue.review', { title: item.title })}
+                    >
+                      {t('queue.reviewShort')}
+                    </Link>
+                  </Button>
+                </div>
+              </li>
+            ))}
           </ul>
-          <Pager
-            pathname={routes.courses}
-            query={{}}
-            page={page}
-            totalPages={submissions.data.meta.totalPages}
-          />
+          <Pager pathname={routes.courses} query={{}} meta={submissions.data.meta} />
         </>
       )}
     </PageContainer>

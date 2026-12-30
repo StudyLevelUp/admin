@@ -8,7 +8,6 @@ import { FormAlert, FormField } from '@/shared/components/form-field';
 import { isEmail } from '@/shared/lib/contact';
 import { useErrorMessage } from '@/shared/lib/use-error-message';
 import { firstName } from '@/shared/lib/user';
-import { brand } from '@/config/brand';
 import { Button } from '@/ui/components/button';
 import { Checkbox, Input } from '@/ui/components/form-controls';
 import { PasswordInput } from '@/ui/components/password-input';
@@ -63,11 +62,7 @@ export function LoginForm({ returnTo }: { returnTo: string }) {
   });
 
   return (
-    <AuthShell
-      title={ta('title', { app: brand.apps.admin })}
-      subtitle={ta('subtitle')}
-      footer={ta('footer')}
-    >
+    <AuthShell title={ta('title')} subtitle={ta('subtitle')} footer={ta('footer')}>
       <form noValidate onSubmit={(event) => void onSubmit(event)} className="flex flex-col gap-4">
         <FormAlert message={formError} />
         <FormField id="email" label={t('register.email')} error={errors.email?.message}>
@@ -97,8 +92,8 @@ export function LoginForm({ returnTo }: { returnTo: string }) {
           <Checkbox {...form.register('rememberMe')} />
           {ta('rememberMe')}
         </label>
-        <Button type="submit" size="lg" fullWidth loading={isSubmitting}>
-          {t('login.submit')}
+        <Button type="submit" variant="highlight" size="lg" fullWidth loading={isSubmitting}>
+          {ta('submit')}
         </Button>
       </form>
     </AuthShell>

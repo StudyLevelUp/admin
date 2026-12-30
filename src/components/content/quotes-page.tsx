@@ -5,7 +5,6 @@ import { unwrap, type BackofficeQuoteDto } from '@/api/core';
 import { useApi } from '@/api/core/react';
 import { FormAlert, FormField } from '@/shared/components/form-field';
 import { useErrorMessage } from '@/shared/lib/use-error-message';
-import { Badge } from '@/ui/components/badge';
 import { Button } from '@/ui/components/button';
 import { ConfirmDialog } from '@/ui/components/confirm-dialog';
 import {
@@ -18,13 +17,14 @@ import {
 import { Checkbox, Input, Select, Textarea } from '@/ui/components/form-controls';
 import { toast } from '@/ui/components/toaster';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { ImageIcon, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { useQuotes } from '@/components/admin-queries';
-import { EmptyLine, ListSkeleton, LoadError } from '@/components/common/query-states';
+import { EmptyList, ListSkeleton, LoadError } from '@/components/common/query-states';
+import { ROWS } from '@/components/common/section';
 import { PageContainer, PageHeader } from '@/components/shell/page-header';
 import { queryKeys } from '@/lib/query-keys';
 import { ContentRow, movedIds } from './content-row';
@@ -224,6 +224,7 @@ export function QuotesPage() {
   const busy = reorder.isPending || toggle.isPending || remove.isPending;
   const add = (
     <Button
+      variant="highlight"
       onClick={() => {
         setEditing('new');
       }}
@@ -234,18 +235,17 @@ export function QuotesPage() {
   );
 
   return (
-    <PageContainer size="narrow">
+    <PageContainer>
       <PageHeader title={t('title')} description={t('intro')} actions={add} />
       {quotes.isPending ? (
         <ListSkeleton height="h-32" />
       ) : quotes.isError ? (
         <LoadError title={t('loadError')} onRetry={() => void quotes.refetch()} />
       ) : quotes.data.length === 0 ? (
-        <EmptyLine>{t('empty')}</EmptyLine>
+        <EmptyList drawing="book" title={t('empty')} />
       ) : (
         <>
-          <p className="text-sm text-text-muted">{tv('orderHint')}</p>
-          <ul aria-busy={busy} className="flex flex-col gap-3">
+          <ul aria-busy={busy} className={ROWS}>
             {quotes.data.map((item, index) => (
               <ContentRow
                 key={item.id}
@@ -254,6 +254,7 @@ export function QuotesPage() {
                 count={quotes.data.length}
                 isActive={item.isActive}
                 busy={busy}
+                note={t(`placement.${item.placement}`)}
                 onMove={(to) => {
                   reorder.mutate(
                     movedIds(
@@ -273,24 +274,20 @@ export function QuotesPage() {
                   setDeleting(item);
                 }}
               >
-                <div className="flex flex-wrap gap-2">
-                  <Badge tone="primary">{t(`placement.${item.placement}`)}</Badge>
-                  {item.hasImage ? (
-                    <Badge>
-                      <ImageIcon aria-hidden="true" className="size-3.5" />
-                      {t('hasImage')}
-                    </Badge>
-                  ) : null}
-                </div>
-                <blockquote className="text-lg break-words">
-                  {item.quoteText ? `“${item.quoteText}”` : t('imageOnly')}
+                <blockquote className="font-medium break-words">
+                  {item.quoteText ?? t('imageOnly')}
                 </blockquote>
-                {item.attribution ? (
-                  <p className="text-sm text-text-muted">— {item.attribution}</p>
+                {item.attribution || item.hasImage ? (
+                  <p className="text-sm break-words text-text-muted">
+                    {[item.attribution, item.hasImage ? t('hasImage') : null]
+                      .filter(Boolean)
+                      .join(', ')}
+                  </p>
                 ) : null}
               </ContentRow>
             ))}
           </ul>
+          <p className="text-sm text-text-muted">{tv('orderHint')}</p>
         </>
       )}
 

@@ -1,24 +1,25 @@
 'use client';
 
-import { Badge } from '@/ui/components/badge';
 import { RatingStars } from '@/ui/components/rating';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { useFeedbackList } from '@/components/admin-queries';
 import { FilterTabs } from '@/components/common/filter-tabs';
 import { Pager } from '@/components/common/pager';
-import { EmptyLine, ListSkeleton, LoadError } from '@/components/common/query-states';
+import { EmptyList, ListSkeleton, LoadError } from '@/components/common/query-states';
+import { ROWS } from '@/components/common/section';
 import { PageContainer, PageHeader } from '@/components/shell/page-header';
 import { FEEDBACK_FILTERS, type FeedbackFilter } from '@/lib/filters';
 import { routes } from '@/lib/routes';
+import { useDates } from '@/lib/use-dates';
 
 /** Pilot feedback from students and tutors, newest first. Read-only. */
 export function FeedbackPage({ filter, page }: { filter: FeedbackFilter; page: number }) {
   const t = useTranslations('admin');
-  const format = useFormatter();
+  const { day } = useDates();
   const feedback = useFeedbackList(filter, page);
 
   return (
-    <PageContainer size="narrow">
+    <PageContainer>
       <PageHeader title={t('feedback.title')} description={t('feedback.intro')} />
       <FilterTabs
         label={t('feedback.filterLabel')}
@@ -32,19 +33,19 @@ export function FeedbackPage({ filter, page }: { filter: FeedbackFilter; page: n
       ) : feedback.isError ? (
         <LoadError title={t('list.loadError')} onRetry={() => void feedback.refetch()} />
       ) : feedback.data.items.length === 0 ? (
-        <EmptyLine>{t('feedback.empty')}</EmptyLine>
+        <EmptyList title={t('feedback.empty')} />
       ) : (
         <>
-          <ul aria-busy={feedback.isFetching} className="flex flex-col gap-4">
+          <ul aria-busy={feedback.isFetching} className={ROWS}>
             {feedback.data.items.map((item) => (
-              <li
-                key={item.id}
-                className="flex flex-col gap-2.5 rounded-card border border-border bg-surface p-5 shadow-soft"
-              >
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-text-muted">
-                  <Badge tone={item.role === 'TUTOR' ? 'accent' : 'primary'}>
+              <li key={item.id} className="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:gap-6">
+                <div className="flex shrink-0 flex-col sm:w-36">
+                  <span className="font-medium">
                     {t(`feedback.role.${item.role ?? 'unknown'}`)}
-                  </Badge>
+                  </span>
+                  <span className="text-sm text-text-muted">{day(item.createdAt)}</span>
+                </div>
+                <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
                   {item.rating !== null ? (
                     <RatingStars
                       size="sm"
@@ -52,28 +53,17 @@ export function FeedbackPage({ filter, page }: { filter: FeedbackFilter; page: n
                       label={t('feedback.rating', { rating: item.rating })}
                     />
                   ) : null}
-                  <span>
-                    {format.dateTime(new Date(item.createdAt), {
-                      dateStyle: 'medium',
-                      timeStyle: 'short',
-                    })}
-                  </span>
+                  <p className="text-ui break-words whitespace-pre-line">{item.message}</p>
+                  {item.pageContext ? (
+                    <p className="text-sm break-all text-text-muted">
+                      {t('feedback.page', { page: item.pageContext })}
+                    </p>
+                  ) : null}
                 </div>
-                <p className="break-words whitespace-pre-line">{item.message}</p>
-                {item.pageContext ? (
-                  <p className="text-sm break-all text-text-muted">
-                    {t('feedback.page', { page: item.pageContext })}
-                  </p>
-                ) : null}
               </li>
             ))}
           </ul>
-          <Pager
-            pathname={routes.feedback}
-            query={{ from: filter }}
-            page={page}
-            totalPages={feedback.data.meta.totalPages}
-          />
+          <Pager pathname={routes.feedback} query={{ from: filter }} meta={feedback.data.meta} />
         </>
       )}
     </PageContainer>

@@ -1,8 +1,8 @@
 /*
- * Sisu design system (shared by the Student App and the Tutor App).
- * "Clear daylight study desk": cool neutral ground, white work surfaces, deep
- * ink text and one indigo for actions and progress. The content (video, text,
- * questions) leads; the interface recedes. Every text colour passes WCAG AA on
+ * eLearner design system, "Highlighter". Off-white pages, black text and
+ * buttons, and one highlighter yellow. Yellow marks where you are or what to do
+ * next, the way a student marks a textbook, so use it sparingly. The content
+ * (video, text, questions) leads; the interface recedes. Every text colour passes WCAG AA on
  * the background and on white.
  *
  * Apps import this file from their own globals.css. Tailwind scans the
@@ -16,37 +16,44 @@
 
 @theme {
   /* ---- Neutrals ------------------------------------------------------------ */
-  --color-background: #f5f6f8; /* page background (cool, quiet) */
+  --color-background: #f8f8f5; /* page background (off-white) */
   --color-surface: #ffffff; /* cards, sheets, dialogs, the reading column */
-  --color-surface-muted: #eef0f4; /* side panels, hovers, inactive tabs, skeletons */
-  --color-border: #dfe3ea; /* dividers, card and input borders */
-  --color-border-strong: #c5ccd8; /* input borders on hover, emphasised rules */
-  --color-text: #151c2b; /* main text (ink) */
-  --color-text-muted: #545e6f; /* secondary text, captions (6.1:1 on background) */
+  --color-surface-muted: #f0f0eb; /* side panels, hovers, inactive tabs, skeletons */
+  --color-border: #e2e2db; /* dividers, card and input borders */
+  --color-border-strong: #cfcfc6; /* input borders on hover, emphasised rules */
+  --color-text: #151513; /* main text (ink) */
+  --color-text-muted: #5f5f58; /* secondary text, captions (6:1 on background) */
 
-  /* ---- Action / progress (deep indigo) -------------------------------------- */
-  --color-primary: #2f45c5; /* buttons, links, active states, progress */
-  --color-primary-hover: #23349c;
-  --color-primary-soft: #eceffd; /* selected rows, progress track, info boxes */
-  --color-chart: #3d56d6; /* the one data colour of single-series charts (validated) */
+  /* ---- Action / progress (black) -------------------------------------------- */
+  --color-primary: #151513; /* buttons, links, active states, progress */
+  --color-primary-hover: #33332e;
+  --color-primary-soft: #ebebe5; /* selected rows, info boxes */
+  --color-track: #ddddd5; /* the empty part of a progress bar */
+  --color-chart: #151513; /* the one data colour of single-series charts */
+  --color-chart-muted: #a3a39a; /* the second state, e.g. attempts that did not pass */
   --color-on-primary: #ffffff;
-  --color-stage: #0d1220; /* the dark field around the lesson video */
+  --color-stage: #1d1d1a; /* the dark field around the lesson video */
 
-  /* Ratings and small highlights only. Never text on light backgrounds. */
-  --color-accent: #f0a20f;
-  --color-accent-dark: #8a4a05; /* accent-coloured text */
-  --color-accent-soft: #fdf3e1;
+  /* Highlighter: "you are here" or "do this next". One thing per screen, as a
+   * background with black text on it. Never as a text colour. */
+  --color-highlight: #ffd21f;
+  --color-highlight-hover: #f5c600;
+
+  /* Ratings and small tags (past-paper questions). */
+  --color-accent: #151513;
+  --color-accent-dark: #4d4100; /* text on accent-soft */
+  --color-accent-soft: #fff3b8;
 
   /* ---- Status (always with an icon or a label, never colour alone) ---------- */
-  --color-success: #13774a;
-  --color-success-soft: #e6f4ec;
-  --color-warning: #8a4a05;
-  --color-warning-soft: #fdf3e1;
+  --color-success: #1f7a4c;
+  --color-success-soft: #e8f3ec;
+  --color-warning: #b5390f;
+  --color-warning-soft: #fbece5;
   --color-danger: #b3261e;
   --color-danger-soft: #fcebea;
 
   /* ---- Subject covers (each cover also shows the subject name and icon) ---- */
-  --color-subject-maths: #2f45c5;
+  --color-subject-maths: #26324f;
   --color-subject-physics: #0b6584;
   --color-subject-chemistry: #8a3270;
   --color-subject-biology: #2a6a3b;
@@ -54,7 +61,7 @@
 
   /* ---- shadcn/ui aliases (components added with the shadcn CLI) ----------
    * shadcn's own `accent` (subtle hover) is NOT aliased: here `accent` is the
-   * brand amber. Use `surface-muted` for hover backgrounds instead. */
+   * brand accent. Use `surface-muted` for hover backgrounds instead. */
   --color-foreground: var(--color-text);
   --color-card: var(--color-surface);
   --color-card-foreground: var(--color-text);
@@ -70,12 +77,14 @@
   --color-ring: var(--color-primary);
 
   /* ---- Type ---------------------------------------------------------------
-   * The apps load Noto Sans (Latin) and Noto Sans Sinhala with next/font and
-   * expose them as CSS variables. Latin first, so mixed text uses Noto Sans for
+   * The apps load Geist (Latin) and Noto Sans Sinhala with next/font and
+   * expose them as CSS variables. Latin first, so mixed text uses Geist for
    * Latin letters and falls through to Noto Sans Sinhala for Sinhala ones. */
   --font-sans:
-    var(--font-noto-sans), var(--font-noto-sinhala), 'Noto Sans Sinhala', 'Iskoola Pota',
-    ui-sans-serif, system-ui, sans-serif;
+    var(--font-geist), var(--font-noto-sinhala), 'Noto Sans Sinhala', 'Iskoola Pota', ui-sans-serif,
+    system-ui, sans-serif;
+  /* Time codes and order numbers. */
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   /* Interface text (buttons, menus, tabs, inputs, navigation) on desktop: one
    * step below body text, as in most professional apps. Phones keep 16 px. */
@@ -83,12 +92,15 @@
   --text-ui--line-height: 1.5;
 
   /* ---- Shape -------------------------------------------------------------- */
-  --radius-control: 8px; /* buttons, inputs */
-  --radius-card: 12px; /* cards, dialogs */
-  --radius-chip: 6px; /* badges, tags */
+  /* One corner size for every box. Only small things inside a box (a menu row, a checkbox) use
+   * the inner size, so both corners look even. Circles (photos, dots, bars) stay round. */
+  --radius-control: 6px; /* buttons, inputs */
+  --radius-card: 6px; /* cards, dialogs, menus */
+  --radius-chip: 6px; /* badges, tags, thumbnails */
+  --radius-inner: 4px;
   /* Cards sit on a border, not a cloud: shadows are for things that float. */
-  --shadow-soft: 0 1px 2px rgb(21 28 43 / 0.05);
-  --shadow-raised: 0 2px 6px rgb(21 28 43 / 0.06), 0 12px 28px rgb(21 28 43 / 0.1);
+  --shadow-soft: 0 0 0 0 transparent;
+  --shadow-raised: 0 2px 6px rgb(21 21 19 / 0.06), 0 12px 28px rgb(21 21 19 / 0.12);
 
   /* ---- Motion: subtle, 150-200 ms ----------------------------------------- */
   --ease-calm: cubic-bezier(0.2, 0, 0, 1);
@@ -137,7 +149,6 @@
   }
 
   h1 {
-    @apply font-bold;
     letter-spacing: -0.02em;
   }
 
@@ -152,7 +163,7 @@
   }
 
   ::selection {
-    @apply bg-primary/20 text-text;
+    @apply bg-highlight text-text;
   }
 
   ::placeholder {
@@ -161,6 +172,12 @@
 
   a {
     text-underline-offset: 3px;
+  }
+
+  /* Search boxes draw their own clear button, never the browser's. */
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-decoration {
+    appearance: none;
   }
 
   html {
@@ -206,5 +223,229 @@
   }
   to {
     offset-distance: calc(var(--from) + 100%);
+  }
+}
+
+/* ---- Motion -----------------------------------------------------------------
+ * Quiet and purposeful: things settle into place, nothing bounces or loops.
+ * Everything here ends in the resting state, so a browser that skips it (or a
+ * visitor who asks for reduced motion) sees the finished page.
+ *
+ *  - .motion-rise      fades up 10 px on load; stagger with [animation-delay:..]
+ *  - .motion-draw      an SVG stroke (pathLength="1") traces itself on load
+ *  - .motion-reveal    rises as it scrolls into view (scroll-driven)
+ *  - .motion-fill      a bar grows from the left as it scrolls into view
+ *  - .motion-play      lesson picture: progress runs as the picture scrolls in
+ *  - .motion-arrive    a card rises in later in the same scroll
+ *  - .motion-confirm   the right answer is marked last
+ */
+@keyframes motion-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes motion-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes motion-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes motion-play {
+  from {
+    transform: scaleX(0.35);
+  }
+}
+
+@keyframes motion-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-rise {
+    animation: motion-rise 700ms var(--ease-calm) both;
+  }
+
+  .motion-draw {
+    stroke-dasharray: 1;
+    animation: motion-draw 2.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .motion-reveal {
+      animation: motion-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
+
+    .motion-fill {
+      transform-origin: left;
+      animation: motion-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 40%;
+    }
+
+    .motion-play {
+      transform-origin: left;
+      animation: motion-play linear both;
+      animation-timeline: --lesson;
+      animation-range: entry 30% cover 32%;
+    }
+
+    .motion-arrive {
+      animation: motion-rise linear both;
+      animation-timeline: --lesson;
+      animation-range: cover 20% cover 34%;
+    }
+
+    .motion-confirm {
+      animation: motion-fade linear both;
+      animation-timeline: --lesson;
+      animation-range: cover 32% cover 40%;
+    }
+
+    /* The lesson picture names the timeline its parts play along. */
+    .motion-lesson {
+      view-timeline: --lesson block;
+    }
+  }
+}
+
+/* Checkbox in the brand style: soft border when off, black with a white tick when on.
+ * Still a native input, so forms, labels and keyboards work as before. */
+@layer components {
+  .ui-checkbox {
+    appearance: none;
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    border: 1.5px solid var(--color-text-muted);
+    border-radius: var(--radius-inner);
+    background-color: var(--color-surface);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 0.875rem;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease-out,
+      border-color 150ms ease-out,
+      box-shadow 150ms ease-out;
+  }
+  .ui-checkbox:hover {
+    border-color: var(--color-primary);
+  }
+  .ui-checkbox:checked {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .ui-checkbox:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 22%, transparent);
+  }
+  .ui-checkbox:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+/* Select list in the brand style on computers (Chrome and Edge 135+): a white card with a
+ * thin border and plain rows; only a small tick shows the chosen one. Still a native select, so forms and keyboards work as before.
+ * Phones and other browsers keep their own picker, which is easier to use there. */
+@layer components {
+  .ui-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151513' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1rem;
+  }
+  @supports (appearance: base-select) {
+    @media (pointer: fine) {
+      .ui-select,
+      .ui-select::picker(select) {
+        appearance: base-select;
+      }
+      .ui-select {
+        display: inline-flex;
+        align-items: center;
+      }
+      .ui-select::picker-icon {
+        display: none;
+      }
+      .ui-select::picker(select) {
+        margin-block: 4px;
+        padding: 4px 0;
+        max-height: min(20rem, 60vh);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-card);
+        background: var(--color-surface);
+        color: var(--color-text);
+        max-width: min(32rem, 92vw);
+        box-shadow: none;
+      }
+      .ui-select option {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 2.25rem;
+        padding: 0.375rem 0.75rem;
+        font-size: 0.875rem;
+        cursor: pointer;
+      }
+      .ui-select option:hover,
+      .ui-select option:focus-visible {
+        outline: none;
+        background: var(--color-surface-muted);
+      }
+      .ui-select option[value=''] {
+        color: var(--color-text-muted);
+      }
+      .ui-select option:checked {
+        color: var(--color-text);
+      }
+      .ui-select optgroup {
+        text-indent: 5px;
+        color: var(--color-text-muted);
+        font-size: 0.8125rem;
+        font-weight: 500;
+      }
+      .ui-select optgroup option {
+        text-indent: 0;
+        color: var(--color-text);
+        font-weight: 400;
+      }
+      .ui-select option::checkmark {
+        order: 1;
+        margin-inline-start: auto;
+        font-size: 0.75rem;
+        color: var(--color-text);
+      }
+      .ui-select option:not(:checked)::checkmark {
+        visibility: hidden;
+      }
+    }
+  }
+}
+
+/* Radio button in the brand style: a black dot. Native, like .ui-checkbox. */
+@layer components {
+  .ui-radio {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    accent-color: var(--color-primary);
+    cursor: pointer;
   }
 }

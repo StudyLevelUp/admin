@@ -853,6 +853,305 @@ export interface paths {
         patch: operations["NotesController_update_v1"];
         trace?: never;
     };
+    "/api/v1/tutor/courses/{courseId}/pricing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Current price, sales by the team, and price history */
+        get: operations["TutorPricingController_getPricing_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/price": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set the list price (LKR) from now on
+         * @description Allowed in any course status. 0 makes the course free. Orders already placed keep their price.
+         */
+        put: operations["TutorPricingController_setPrice_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/earnings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Income: this month, this year, monthly chart, per course
+         * @description Paid orders only (refunded orders excluded), after discounts, by Sri Lankan calendar month.
+         */
+        get: operations["TutorPricingController_getEarnings_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/courses/{courseId}/pricing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Price of a published course, with the running sale */
+        get: operations["PublicPricingController_getPricing_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/orders/quote": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Price courses with sales and an optional promo code (nothing saved) */
+        post: operations["StudentOrdersController_quote_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My orders, newest first */
+        get: operations["StudentOrdersController_list_v1"];
+        put?: never;
+        /**
+         * Place an order
+         * @description The order is PENDING for 30 minutes until paid. A total of 0 is paid at once and enrols the student.
+         */
+        post: operations["StudentOrdersController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/orders/{orderId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One of my orders */
+        get: operations["StudentOrdersController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/orders/{orderId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel an unpaid order */
+        post: operations["StudentOrdersController_cancel_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/courses/{courseId}/discounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sales of a course, newest first */
+        get: operations["BackofficePricingController_listDiscounts_v1"];
+        put?: never;
+        /** Put a course on sale for a period */
+        post: operations["BackofficePricingController_createDiscount_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/discounts/{discountId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete a sale
+         * @description A sale that orders already used is ended now instead.
+         */
+        delete: operations["BackofficePricingController_removeDiscount_v1"];
+        options?: never;
+        head?: never;
+        /** Change a sale */
+        patch: operations["BackofficePricingController_updateDiscount_v1"];
+        trace?: never;
+    };
+    "/api/v1/backoffice/promo-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Promo codes, newest first */
+        get: operations["BackofficePricingController_listPromoCodes_v1"];
+        put?: never;
+        /**
+         * Create a promo code
+         * @description Platform-wide, or limited to one tutor (`tutorId`); for all courses or selected ones.
+         */
+        post: operations["BackofficePricingController_createPromoCode_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/promo-codes/{promoCodeId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A promo code */
+        get: operations["BackofficePricingController_getPromoCode_v1"];
+        put?: never;
+        post?: never;
+        /** Delete a promo code no order has used */
+        delete: operations["BackofficePricingController_removePromoCode_v1"];
+        options?: never;
+        head?: never;
+        /** Change or (de)activate a promo code */
+        patch: operations["BackofficePricingController_updatePromoCode_v1"];
+        trace?: never;
+    };
+    "/api/v1/backoffice/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Orders, newest first, filterable by status */
+        get: operations["BackofficeOrdersController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/orders/{orderId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** An order with its payments and refunds */
+        get: operations["BackofficeOrdersController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/orders/{orderId}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record a payment received (bank transfer, cash, ...)
+         * @description The amount must equal the order total. The order is paid and the student enrolled.
+         */
+        post: operations["BackofficeOrdersController_recordPayment_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/payments/{paymentId}/refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Refund all or part of a payment
+         * @description A full refund makes the order REFUNDED and removes the student’s access.
+         */
+        post: operations["BackofficeOrdersController_refund_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/tutor/courses/{courseId}/quizzes": {
         parameters: {
             query?: never;
@@ -3549,6 +3848,493 @@ export interface components {
             /** @example v = u + at: check the sign of a */
             body: string;
         };
+        SaleDto: {
+            /** @example 42 */
+            id: string;
+            label: string | null;
+            /** @enum {string} */
+            discountType: "PERCENT" | "FIXED_AMOUNT";
+            /** @description Percent (1-100) or LKR */
+            value: number;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+        };
+        PriceHistoryEntryDto: {
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            amount: number;
+            /** Format: date-time */
+            validFrom: string;
+            /**
+             * Format: date-time
+             * @description null: the current price
+             */
+            validTo: string | null;
+        };
+        CoursePricingDto: {
+            /** @example 42 */
+            courseId: string;
+            /** @example LKR */
+            currency: string;
+            /**
+             * @description Current list price; 0 when free or never set
+             * @example 2500
+             */
+            amount: number;
+            isFree: boolean;
+            /** @description False until the tutor sets a price */
+            priceSet: boolean;
+            /** Format: date-time */
+            validFrom: string | null;
+            /** @description Sale running now */
+            activeSale: components["schemas"]["SaleDto"] | null;
+            /**
+             * @description What a student pays now before promo codes
+             * @example 2500
+             */
+            effectivePrice: number;
+            /** @description Sales that have not started yet */
+            upcomingSales: components["schemas"]["SaleDto"][];
+            /** @description Newest first */
+            history: components["schemas"]["PriceHistoryEntryDto"][];
+        };
+        SetCoursePriceDto: {
+            /**
+             * @description List price in LKR, up to two decimals. 0 makes the course free.
+             * @example 2500
+             */
+            amount: number;
+        };
+        PeriodIncomeDto: {
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            income: number;
+            /** @description Courses sold */
+            sales: number;
+        };
+        MonthlyIncomeDto: {
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            income: number;
+            /** @description Courses sold */
+            sales: number;
+            month: number;
+        };
+        CourseEarningsDto: {
+            /** @example 42 */
+            courseId: string;
+            title: string;
+            /** @enum {string} */
+            status: "DRAFT" | "SUBMITTED" | "CHANGES_REQUESTED" | "PUBLISHED" | "UNPUBLISHED";
+            thumbnailUrl: string | null;
+            subject: components["schemas"]["SubjectDto"];
+            /**
+             * @description Current list price
+             * @example 2500
+             */
+            currentPrice: number;
+            /** @description All-time sales */
+            sales: number;
+            /**
+             * @description All-time income
+             * @example 2500
+             */
+            income: number;
+            /** @description Sales in the selected year */
+            yearSales: number;
+            /**
+             * @description Income in the selected year
+             * @example 2500
+             */
+            yearIncome: number;
+        };
+        TutorEarningsDto: {
+            /** @example LKR */
+            currency: string;
+            /** @description Year of `monthly` and of the per-course year figures */
+            year: number;
+            /** @description Years with sales, plus this year, newest first */
+            availableYears: number[];
+            thisMonth: components["schemas"]["PeriodIncomeDto"];
+            lastMonth: components["schemas"]["PeriodIncomeDto"];
+            thisYear: components["schemas"]["PeriodIncomeDto"];
+            lastYear: components["schemas"]["PeriodIncomeDto"];
+            allTime: components["schemas"]["PeriodIncomeDto"];
+            /** @description Total of the selected year */
+            selectedYear: components["schemas"]["PeriodIncomeDto"];
+            /** @description Always 12 entries, January first */
+            monthly: components["schemas"]["MonthlyIncomeDto"][];
+            /** @description Every course, highest income first */
+            courses: components["schemas"]["CourseEarningsDto"][];
+        };
+        PublicCoursePricingDto: {
+            /** @example 42 */
+            courseId: string;
+            /** @example LKR */
+            currency: string;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            listPrice: number;
+            isFree: boolean;
+            sale: components["schemas"]["SaleDto"] | null;
+            /**
+             * @description Price after the sale
+             * @example 2500
+             */
+            price: number;
+        };
+        OrderRequestDto: {
+            /**
+             * @example [
+             *       "12"
+             *     ]
+             */
+            courseIds: string[];
+            /** @example AL2027 */
+            promoCode?: string;
+        };
+        OrderLineDto: {
+            /** @example 42 */
+            courseId: string;
+            title: string;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            listPrice: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            saleDiscount: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            promoDiscount: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            finalAmount: number;
+        };
+        OrderQuoteDto: {
+            /** @example LKR */
+            currency: string;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            subtotal: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            saleDiscount: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            promoDiscount: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            total: number;
+            items: components["schemas"]["OrderLineDto"][];
+            promoCode: string | null;
+        };
+        OrderDto: {
+            /** @example LKR */
+            currency: string;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            subtotal: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            saleDiscount: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            promoDiscount: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            total: number;
+            items: components["schemas"]["OrderLineDto"][];
+            promoCode: string | null;
+            /** @example 42 */
+            id: string;
+            /** @enum {string} */
+            status: "PENDING" | "PAID" | "FAILED" | "CANCELLED" | "REFUNDED";
+            /** Format: date-time */
+            createdAt: string;
+            /**
+             * Format: date-time
+             * @description A pending order must be paid by then
+             */
+            expiresAt: string;
+            /** Format: date-time */
+            paidAt: string | null;
+            /** Format: date-time */
+            closedAt: string | null;
+        };
+        CourseDiscountDto: {
+            /** @example 42 */
+            id: string;
+            label: string | null;
+            /** @enum {string} */
+            discountType: "PERCENT" | "FIXED_AMOUNT";
+            /** @description Percent (1-100) or LKR */
+            value: number;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @example 42 */
+            courseId: string;
+            courseTitle: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        CreateCourseDiscountDto: {
+            /** @example Avurudu sale */
+            label?: string | null;
+            /** @enum {string} */
+            discountType: "PERCENT" | "FIXED_AMOUNT";
+            /**
+             * @description Percent (1-100) or LKR
+             * @example 20
+             */
+            value: number;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+        };
+        UpdateCourseDiscountDto: {
+            label?: string | null;
+            /** @enum {string} */
+            discountType?: "PERCENT" | "FIXED_AMOUNT";
+            value?: number;
+            /** Format: date-time */
+            startsAt?: string;
+            /** Format: date-time */
+            endsAt?: string;
+        };
+        PromoCodeDto: {
+            /** @example 42 */
+            id: string;
+            code: string;
+            description: string | null;
+            /**
+             * @description null: platform-wide
+             * @example 42
+             */
+            tutorId?: string | null;
+            /** @enum {string} */
+            discountType: "PERCENT" | "FIXED_AMOUNT";
+            value: number;
+            /** @enum {string} */
+            scope: "ALL_COURSES" | "SELECTED_COURSES";
+            courseIds: string[];
+            appliesToSaleItems: boolean;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string | null;
+            maxRedemptions: number | null;
+            maxPerStudent: number;
+            isActive: boolean;
+            /** @description Paid orders that used the code */
+            redemptionCount: number;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        CreatePromoCodeDto: {
+            /**
+             * @description Letters, digits, - and _; stored upper-case
+             * @example AL2027
+             */
+            code: string;
+            description?: string | null;
+            /**
+             * @description Only this tutor's courses; omit for a platform-wide code
+             * @example 3
+             */
+            tutorId?: string | null;
+            /** @enum {string} */
+            discountType: "PERCENT" | "FIXED_AMOUNT";
+            /**
+             * @description Percent (1-100) or LKR off each eligible course
+             * @example 10
+             */
+            value: number;
+            /**
+             * @default SELECTED_COURSES
+             * @enum {string}
+             */
+            scope?: "ALL_COURSES" | "SELECTED_COURSES";
+            /** @description Required for SELECTED_COURSES */
+            courseIds?: string[];
+            /**
+             * @description Also usable on courses already on sale
+             * @default true
+             */
+            appliesToSaleItems?: boolean;
+            /**
+             * Format: date-time
+             * @description Default: now
+             */
+            startsAt?: string;
+            /**
+             * Format: date-time
+             * @description null: no end
+             */
+            endsAt?: string | null;
+            /** @description null: unlimited */
+            maxRedemptions?: number | null;
+            /** @default 1 */
+            maxPerStudent?: number;
+            /** @default true */
+            isActive?: boolean;
+        };
+        UpdatePromoCodeDto: {
+            description?: string | null;
+            /** @enum {string} */
+            discountType?: "PERCENT" | "FIXED_AMOUNT";
+            value?: number;
+            /** @enum {string} */
+            scope?: "ALL_COURSES" | "SELECTED_COURSES";
+            courseIds?: string[];
+            appliesToSaleItems?: boolean;
+            /** Format: date-time */
+            startsAt?: string;
+            /** Format: date-time */
+            endsAt?: string | null;
+            maxRedemptions?: number | null;
+            maxPerStudent?: number;
+            isActive?: boolean;
+        };
+        OrderStudentDto: {
+            /** @example 42 */
+            id: string;
+            fullName: string;
+            phone: string | null;
+        };
+        RefundDto: {
+            /** @example 42 */
+            id: string;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            amount: number;
+            reason: string;
+            providerReference: string | null;
+            refundedBy: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        PaymentDto: {
+            /** @example 42 */
+            id: string;
+            /** @enum {string} */
+            provider: "PAYHERE" | "CARD" | "BANK_TRANSFER" | "MANUAL";
+            providerReference: string | null;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            amount: number;
+            /** @enum {string} */
+            status: "INITIATED" | "SUCCEEDED" | "FAILED";
+            failureReason: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            completedAt: string | null;
+            refunds: components["schemas"]["RefundDto"][];
+        };
+        BackofficeOrderDto: {
+            /** @example LKR */
+            currency: string;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            subtotal: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            saleDiscount: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            promoDiscount: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            total: number;
+            items: components["schemas"]["OrderLineDto"][];
+            promoCode: string | null;
+            /** @example 42 */
+            id: string;
+            /** @enum {string} */
+            status: "PENDING" | "PAID" | "FAILED" | "CANCELLED" | "REFUNDED";
+            /** Format: date-time */
+            createdAt: string;
+            /**
+             * Format: date-time
+             * @description A pending order must be paid by then
+             */
+            expiresAt: string;
+            /** Format: date-time */
+            paidAt: string | null;
+            /** Format: date-time */
+            closedAt: string | null;
+            student: components["schemas"]["OrderStudentDto"];
+            payments: components["schemas"]["PaymentDto"][];
+        };
+        RecordPaymentDto: {
+            /**
+             * @example BANK_TRANSFER
+             * @enum {string}
+             */
+            provider: "PAYHERE" | "CARD" | "BANK_TRANSFER" | "MANUAL";
+            /**
+             * @description Must equal the order total
+             * @example 2000
+             */
+            amount: number;
+            /** @example BOC-2026-12-18-0042 */
+            providerReference?: string;
+        };
+        CreateRefundDto: {
+            /** @example 2000 */
+            amount: number;
+            reason: string;
+            providerReference?: string;
+        };
         TutorQuizSummaryDto: {
             /** @example 42 */
             id: string;
@@ -4061,6 +4847,8 @@ export interface components {
             averageRating: number;
             ratingCount: number;
             lessonCount: number;
+            /** @description Current list price in LKR; 0 = free */
+            price: number;
             /** Format: date-time */
             publishedAt: string | null;
             /** Format: date-time */
@@ -4093,6 +4881,11 @@ export interface components {
             ppqDisplayMode?: "ON_SCREEN" | "DOCUMENT" | "BOTH";
             /** @description In display order */
             learningOutcomes?: string[];
+            /**
+             * @description List price in LKR (0 = free). Change it later with PUT /tutor/courses/{id}/price.
+             * @example 2500
+             */
+            price?: number;
         };
         CourseFileDto: {
             fileName: string;
@@ -4127,6 +4920,8 @@ export interface components {
             averageRating: number;
             ratingCount: number;
             lessonCount: number;
+            /** @description Current list price in LKR; 0 = free */
+            price: number;
             /** Format: date-time */
             publishedAt: string | null;
             /** Format: date-time */
@@ -4923,6 +5718,31 @@ export type LessonDetailDto = components['schemas']['LessonDetailDto'];
 export type ProgressHeartbeatDto = components['schemas']['ProgressHeartbeatDto'];
 export type NoteDto = components['schemas']['NoteDto'];
 export type SaveNoteDto = components['schemas']['SaveNoteDto'];
+export type SaleDto = components['schemas']['SaleDto'];
+export type PriceHistoryEntryDto = components['schemas']['PriceHistoryEntryDto'];
+export type CoursePricingDto = components['schemas']['CoursePricingDto'];
+export type SetCoursePriceDto = components['schemas']['SetCoursePriceDto'];
+export type PeriodIncomeDto = components['schemas']['PeriodIncomeDto'];
+export type MonthlyIncomeDto = components['schemas']['MonthlyIncomeDto'];
+export type CourseEarningsDto = components['schemas']['CourseEarningsDto'];
+export type TutorEarningsDto = components['schemas']['TutorEarningsDto'];
+export type PublicCoursePricingDto = components['schemas']['PublicCoursePricingDto'];
+export type OrderRequestDto = components['schemas']['OrderRequestDto'];
+export type OrderLineDto = components['schemas']['OrderLineDto'];
+export type OrderQuoteDto = components['schemas']['OrderQuoteDto'];
+export type OrderDto = components['schemas']['OrderDto'];
+export type CourseDiscountDto = components['schemas']['CourseDiscountDto'];
+export type CreateCourseDiscountDto = components['schemas']['CreateCourseDiscountDto'];
+export type UpdateCourseDiscountDto = components['schemas']['UpdateCourseDiscountDto'];
+export type PromoCodeDto = components['schemas']['PromoCodeDto'];
+export type CreatePromoCodeDto = components['schemas']['CreatePromoCodeDto'];
+export type UpdatePromoCodeDto = components['schemas']['UpdatePromoCodeDto'];
+export type OrderStudentDto = components['schemas']['OrderStudentDto'];
+export type RefundDto = components['schemas']['RefundDto'];
+export type PaymentDto = components['schemas']['PaymentDto'];
+export type BackofficeOrderDto = components['schemas']['BackofficeOrderDto'];
+export type RecordPaymentDto = components['schemas']['RecordPaymentDto'];
+export type CreateRefundDto = components['schemas']['CreateRefundDto'];
 export type TutorQuizSummaryDto = components['schemas']['TutorQuizSummaryDto'];
 export type CreateQuizDto = components['schemas']['CreateQuizDto'];
 export type SuggestedLessonDto = components['schemas']['SuggestedLessonDto'];
@@ -7249,6 +8069,1029 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorPricingController_getPricing_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoursePricingDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorPricingController_setPrice_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetCoursePriceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoursePricingDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorPricingController_getEarnings_v1: {
+        parameters: {
+            query?: {
+                /** @description Year of the monthly chart; default: this year */
+                year?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorEarningsDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    PublicPricingController_getPricing_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicCoursePricingDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    StudentOrdersController_quote_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrderRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderQuoteDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description COURSE_ALREADY_OWNED, COURSE_IS_FREE */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description PROMO_CODE_INVALID, PROMO_CODE_EXHAUSTED, PROMO_CODE_NOT_APPLICABLE */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    StudentOrdersController_list_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["OrderDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    StudentOrdersController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrderRequestDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    StudentOrdersController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                orderId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    StudentOrdersController_cancel_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                orderId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description ORDER_NOT_CANCELLABLE */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficePricingController_listDiscounts_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDiscountDto"][];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficePricingController_createDiscount_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCourseDiscountDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDiscountDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description PERIOD_OVERLAP */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficePricingController_removeDiscount_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                discountId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficePricingController_updateDiscount_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                discountId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCourseDiscountDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDiscountDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description PERIOD_OVERLAP */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficePricingController_listPromoCodes_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                /** @description Part of the code */
+                search?: string;
+                active?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["PromoCodeDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficePricingController_createPromoCode_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePromoCodeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromoCodeDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description The code is taken */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficePricingController_getPromoCode_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                promoCodeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromoCodeDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficePricingController_removePromoCode_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                promoCodeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description PROMO_CODE_IN_USE */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficePricingController_updatePromoCode_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                promoCodeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePromoCodeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromoCodeDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeOrdersController_list_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                status?: "PENDING" | "PAID" | "FAILED" | "CANCELLED" | "REFUNDED";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["BackofficeOrderDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeOrdersController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                orderId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeOrderDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeOrdersController_recordPayment_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                orderId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordPaymentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeOrderDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description ORDER_NOT_PAYABLE */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description PAYMENT_AMOUNT_MISMATCH */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeOrdersController_refund_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paymentId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRefundDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeOrderDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description REFUND_NOT_ALLOWED */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

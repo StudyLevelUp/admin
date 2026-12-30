@@ -1,6 +1,6 @@
-# Uniwings Admin App
+# eLearner Admin App
 
-Back office for the Uniwings team: review and approve courses, verify tutors and
+Back office for the eLearner team: review and approve courses, verify tutors and
 their qualifications, handle problem reports and feedback, and manage home page
 content. Only `ADMIN` accounts can sign in.
 
@@ -46,5 +46,5 @@ pnpm api:generate   # rebuild src/api/core/generated/schema.ts from it
 
 Set `NEXT_PUBLIC_API_URL` (hosted API), `NEXT_PUBLIC_APP_URL` (this app's address)
 and `NEXT_PUBLIC_ENABLE_MOCKS=false`. Sign-in uses a `SameSite=Strict` cookie, so the
-app and the API must share a parent domain (for example `admin.uniwings.lk` and
-`api.uniwings.lk`), and the API must allow this app's origin.
+app and the API must share a parent domain (for example `admin.elearner.lk` and
+`api.elearner.lk`), and the API must allow this app's origin.

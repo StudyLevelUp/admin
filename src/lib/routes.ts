@@ -2,6 +2,9 @@
 export const routes = {
   dashboard: '/',
   login: '/login',
+  orders: '/orders',
+  order: (orderId: string) => `/orders/${orderId}`,
+  discounts: '/discounts',
   tutors: '/tutors',
   tutor: (tutorId: string) => `/tutors/${tutorId}`,
   courses: '/courses',

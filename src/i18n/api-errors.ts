@@ -68,6 +68,13 @@ const TRANSLATED_CODES = new Set<string>([
   'UPLOAD_SESSION_CLOSED',
   'VIDEO_IN_USE',
   'UPLOAD_INVALID',
+  'ORDER_NOT_PAYABLE',
+  'PAYMENT_AMOUNT_MISMATCH',
+  'REFUND_NOT_ALLOWED',
+  'PERIOD_OVERLAP',
+  'PROMO_CODE_IN_USE',
+  'COURSE_IS_FREE',
+  'UNIQUE_CONSTRAINT_VIOLATION',
 ] satisfies TranslatedErrorCode[]);
 
 function isTranslatedCode(code: string): code is TranslatedErrorCode {

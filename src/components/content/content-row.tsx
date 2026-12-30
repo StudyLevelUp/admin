@@ -1,16 +1,17 @@
 'use client';
 
-import { Badge } from '@/ui/components/badge';
 import { Button } from '@/ui/components/button';
-import { cn } from '@/ui/lib/utils';
+import { DropdownMenuItem } from '@/ui/components/dropdown-menu';
 import { ArrowDown, ArrowUp, Eye, EyeOff, Pencil, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
+import { MENU_DANGER, RowMenu } from '@/components/common/row-menu';
+import { StatusDot } from '@/components/common/section';
 
 /**
  * One managed item (a "Coming soon" card or a quote): its content, whether
- * students see it, and the actions. Order changes with the arrow buttons,
- * which work the same with a mouse, a keyboard and on a phone.
+ * students see it, and its menu. Order changes with the arrow buttons, which
+ * work the same with a mouse, a keyboard and on a phone.
  */
 export function ContentRow({
   label,
@@ -18,6 +19,7 @@ export function ContentRow({
   count,
   isActive,
   busy,
+  note,
   onMove,
   onToggle,
   onEdit,
@@ -30,6 +32,8 @@ export function ContentRow({
   count: number;
   isActive: boolean;
   busy: boolean;
+  /** A short fact in its own column (the month, or where it shows). */
+  note: ReactNode;
   onMove: (to: number) => void;
   onToggle: () => void;
   onEdit: () => void;
@@ -37,75 +41,48 @@ export function ContentRow({
   children: ReactNode;
 }) {
   const t = useTranslations('admin.content');
-  return (
-    <li
-      className={cn(
-        'flex gap-3 rounded-card border border-border bg-surface p-4 shadow-soft md:gap-4 md:p-5',
-        !isActive && 'bg-surface-muted/60',
-      )}
+  const arrow = (to: number, Icon: typeof ArrowUp, name: string) => (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      className="md:w-8"
+      aria-label={name}
+      disabled={busy || to < 0 || to >= count}
+      onClick={() => {
+        onMove(to);
+      }}
     >
-      <div className="flex shrink-0 flex-col gap-1">
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          aria-label={t('moveUp', { name: label })}
-          disabled={busy || index === 0}
-          onClick={() => {
-            onMove(index - 1);
-          }}
-        >
-          <ArrowUp aria-hidden="true" className="size-4" />
-        </Button>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          aria-label={t('moveDown', { name: label })}
-          disabled={busy || index === count - 1}
-          onClick={() => {
-            onMove(index + 1);
-          }}
-        >
-          <ArrowDown aria-hidden="true" className="size-4" />
-        </Button>
+      <Icon aria-hidden="true" className="size-4" />
+    </Button>
+  );
+  return (
+    <li className="flex items-center gap-3 px-3 py-3 md:gap-4 md:px-5">
+      <div className="flex shrink-0 flex-col md:flex-row">
+        {arrow(index - 1, ArrowUp, t('moveUp', { name: label }))}
+        {arrow(index + 1, ArrowDown, t('moveDown', { name: label }))}
       </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-3">
-        <div className={cn('flex min-w-0 flex-col gap-2', !isActive && 'opacity-70')}>
-          {isActive ? null : (
-            <Badge tone="neutral" className="self-start">
-              <EyeOff aria-hidden="true" className="size-3.5" />
-              {t('hiddenBadge')}
-            </Badge>
-          )}
-          {children}
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button type="button" variant="outline" disabled={busy} onClick={onEdit}>
-            <Pencil aria-hidden="true" className="size-4" />
-            {t('edit')}
-          </Button>
-          <Button type="button" variant="outline" disabled={busy} onClick={onToggle}>
-            {isActive ? (
-              <EyeOff aria-hidden="true" className="size-4" />
-            ) : (
-              <Eye aria-hidden="true" className="size-4" />
-            )}
-            {isActive ? t('hide') : t('show')}
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-
-            disabled={busy}
-            onClick={onDelete}
-            className="text-danger hover:bg-danger-soft hover:text-danger"
-          >
-            <Trash2 aria-hidden="true" className="size-4" />
-            {t('delete')}
-          </Button>
-        </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-x-4 gap-y-1 md:flex-row md:items-center">
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">{children}</div>
+        <span className="text-sm md:w-48">{note}</span>
+        <StatusDot tone={isActive ? 'success' : 'neutral'} className="md:w-36">
+          {isActive ? t('visible') : t('hidden')}
+        </StatusDot>
       </div>
+      <RowMenu label={t('actionsFor', { name: label })} disabled={busy}>
+        <DropdownMenuItem onSelect={onEdit}>
+          <Pencil aria-hidden="true" />
+          {t('edit')}
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={onToggle}>
+          {isActive ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+          {isActive ? t('hide') : t('show')}
+        </DropdownMenuItem>
+        <DropdownMenuItem className={MENU_DANGER} onSelect={onDelete}>
+          <Trash2 aria-hidden="true" />
+          {t('delete')}
+        </DropdownMenuItem>
+      </RowMenu>
     </li>
   );
 }

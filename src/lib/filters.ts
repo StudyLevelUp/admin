@@ -13,3 +13,9 @@ export type ReviewFilter = (typeof REVIEW_FILTERS)[number];
 
 export const FEEDBACK_FILTERS = ['ALL', 'STUDENT', 'TUTOR'] as const;
 export type FeedbackFilter = (typeof FEEDBACK_FILTERS)[number];
+
+export const ORDER_FILTERS = ['PENDING', 'PAID', 'CANCELLED', 'REFUNDED', 'ALL'] as const;
+export type OrderFilter = (typeof ORDER_FILTERS)[number];
+
+export const DISCOUNT_TABS = ['codes', 'sales'] as const;
+export type DiscountTab = (typeof DISCOUNT_TABS)[number];

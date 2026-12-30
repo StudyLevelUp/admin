@@ -3,7 +3,13 @@
 import { unwrap } from '@/api/core';
 import { useApi } from '@/api/core/react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import type { FeedbackFilter, ReportFilter, ReviewFilter, TutorFilter } from '@/lib/filters';
+import type {
+  FeedbackFilter,
+  OrderFilter,
+  ReportFilter,
+  ReviewFilter,
+  TutorFilter,
+} from '@/lib/filters';
 import { queryKeys } from '@/lib/query-keys';
 
 export const PAGE_SIZE = 20;
@@ -29,18 +35,17 @@ export function useTutorList(filter: TutorFilter, page: number, pageSize = PAGE_
   });
 }
 
-/** One tutor in full. `null` reads nothing (the breadcrumb on other pages). */
-export function useTutor(tutorId: string | null) {
+/** One tutor in full. */
+export function useTutor(tutorId: string) {
   const api = useApi();
   return useQuery({
-    queryKey: queryKeys.tutor(tutorId ?? ''),
+    queryKey: queryKeys.tutor(tutorId),
     queryFn: async () =>
       unwrap(
         await api.GET('/api/v1/backoffice/tutors/{tutorId}', {
           params: { path: { tutorId: Number(tutorId) } },
         }),
       ),
-    enabled: tutorId !== null,
     staleTime: 0,
   });
 }
@@ -157,15 +162,121 @@ export function useSubjects() {
   });
 }
 
+/** Orders, newest first. */
+export function useOrderList(filter: OrderFilter, page: number, pageSize = PAGE_SIZE) {
+  const api = useApi();
+  return useQuery({
+    queryKey: [...queryKeys.orders, { filter, page, pageSize }],
+    queryFn: async () =>
+      unwrap(
+        await api.GET('/api/v1/backoffice/orders', {
+          params: { query: { page, pageSize, ...(filter === 'ALL' ? {} : { status: filter }) } },
+        }),
+      ),
+    ...listOptions,
+  });
+}
+
+export function useOrder(orderId: string) {
+  const api = useApi();
+  return useQuery({
+    queryKey: queryKeys.order(orderId),
+    queryFn: async () =>
+      unwrap(
+        await api.GET('/api/v1/backoffice/orders/{orderId}', {
+          params: { path: { orderId: Number(orderId) } },
+        }),
+      ),
+    staleTime: 0,
+  });
+}
+
+export function usePromoCodes(search: string, page: number) {
+  const api = useApi();
+  return useQuery({
+    queryKey: [...queryKeys.promoCodes, { search, page }],
+    queryFn: async () =>
+      unwrap(
+        await api.GET('/api/v1/backoffice/promo-codes', {
+          params: { query: { page, pageSize: PAGE_SIZE, ...(search ? { search } : {}) } },
+        }),
+      ),
+    ...listOptions,
+  });
+}
+
+/** Sales of one course, newest first. `null` reads nothing. */
+export function useSales(courseId: string | null) {
+  const api = useApi();
+  return useQuery({
+    queryKey: queryKeys.sales(courseId ?? ''),
+    queryFn: async () =>
+      unwrap(
+        await api.GET('/api/v1/backoffice/courses/{courseId}/discounts', {
+          params: { path: { courseId: Number(courseId) } },
+        }),
+      ),
+    enabled: courseId !== null,
+    staleTime: 0,
+  });
+}
+
+/** Every published course, to choose from. The API gives at most 100 a page. */
+export function usePublishedCourses() {
+  const api = useApi();
+  return useQuery({
+    queryKey: queryKeys.publicCourses,
+    queryFn: async () => {
+      const read = async (page: number) =>
+        unwrap(
+          await api.GET('/api/v1/public/courses', {
+            params: { query: { page, pageSize: MAX_PAGE_SIZE, sort: 'newest' } },
+          }),
+        );
+      const first = await read(1);
+      const rest = await Promise.all(
+        Array.from({ length: Math.max(0, first.meta.totalPages - 1) }, (_, i) => read(i + 2)),
+      );
+      return [first, ...rest]
+        .flatMap((page) => page.items)
+        .map(({ id, title, tutor }) => ({
+          id,
+          title,
+          tutorId: tutor.id,
+          tutorName: tutor.displayName,
+        }))
+        .sort((a, b) => a.title.localeCompare(b.title));
+    },
+    staleTime: 60 * 1000,
+  });
+}
+
+/** What a course costs now. `null` reads nothing. */
+export function useCoursePricing(courseId: string | null) {
+  const api = useApi();
+  return useQuery({
+    queryKey: queryKeys.pricing(courseId ?? ''),
+    queryFn: async () =>
+      unwrap(
+        await api.GET('/api/v1/public/courses/{courseId}/pricing', {
+          params: { path: { courseId: Number(courseId) } },
+        }),
+      ),
+    enabled: courseId !== null,
+    staleTime: 0,
+  });
+}
+
 /**
- * Everything waiting for the team, for the dashboard tiles and the sidebar
- * badges. Each count is a list's `meta.total` (one row fetched). The API has
+ * Everything waiting for the team, for the dashboard and the numbers
+ * in the side menu. Each count is a list's `meta.total` (one row fetched). The API has
  * no qualification queue, so those are added up from the tutor summaries.
  */
 export function useWaitingCounts() {
   const tutors = useTutorList('PENDING', 1, 1);
   const submissions = useSubmissions(1, 1);
   const reports = useReportList('OPEN', 1, 1);
+  const orders = useOrderList('PENDING', 1, 1);
   const everyone = useTutorList('ALL', 1, MAX_PAGE_SIZE);
   const qualifications = everyone.data
     ? {
@@ -174,6 +285,7 @@ export function useWaitingCounts() {
       }
     : undefined;
   return {
+    orders: { count: orders.data?.meta.total, isError: orders.isError },
     tutors: { count: tutors.data?.meta.total, isError: tutors.isError },
     courses: { count: submissions.data?.meta.total, isError: submissions.isError },
     reports: { count: reports.data?.meta.total, isError: reports.isError },

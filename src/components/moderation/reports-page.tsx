@@ -4,46 +4,44 @@ import { unwrap, type BackofficeReportDto } from '@/api/core';
 import { useApi } from '@/api/core/react';
 import { useErrorMessage } from '@/shared/lib/use-error-message';
 import { Link } from '@/i18n/navigation';
-import { Badge } from '@/ui/components/badge';
 import { Button } from '@/ui/components/button';
 import { toast } from '@/ui/components/toaster';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { FileQuestion, ListChecks, PlayCircle } from 'lucide-react';
-import { useFormatter, useTranslations } from 'next-intl';
-import { useReportList } from '@/components/admin-queries';
+import { Check, RotateCcw } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { DropdownMenuItem } from '@/ui/components/dropdown-menu';
+import { useReportList, useWaitingCounts } from '@/components/admin-queries';
 import { FilterTabs } from '@/components/common/filter-tabs';
 import { Pager } from '@/components/common/pager';
-import { EmptyLine, ListSkeleton, LoadError } from '@/components/common/query-states';
-import { ReportStatusBadge } from '@/components/common/status-badges';
+import { EmptyList, ListSkeleton, LoadError } from '@/components/common/query-states';
+import { RowMenu } from '@/components/common/row-menu';
+import { ROWS, TEXT_LINK } from '@/components/common/section';
+import { ReportStatus } from '@/components/common/status';
 import { PageContainer, PageHeader } from '@/components/shell/page-header';
 import { REPORT_FILTERS, type ReportFilter } from '@/lib/filters';
 import { queryKeys } from '@/lib/query-keys';
 import { routes } from '@/lib/routes';
+import { useDates } from '@/lib/use-dates';
 
 type Status = BackofficeReportDto['status'];
 
-const TARGET_ICON = {
-  LESSON: PlayCircle,
-  QUIZ_QUESTION: ListChecks,
-  PAST_PAPER_QUESTION: FileQuestion,
-} as const;
-
-/** The next steps from each status: work through it, close it, or reopen it. */
+/** The buttons for each status, the main one last. */
 const NEXT: Record<Status, Status[]> = {
-  OPEN: ['IN_REVIEW', 'RESOLVED', 'DISMISSED'],
-  IN_REVIEW: ['RESOLVED', 'DISMISSED', 'OPEN'],
+  OPEN: ['DISMISSED', 'IN_REVIEW'],
+  IN_REVIEW: ['DISMISSED', 'RESOLVED'],
   RESOLVED: ['OPEN'],
   DISMISSED: ['OPEN'],
 };
+/** The less usual step, in the row's menu. */
+const MORE: Partial<Record<Status, Status>> = { OPEN: 'RESOLVED', IN_REVIEW: 'OPEN' };
 
 function ReportCard({ report }: { report: BackofficeReportDto }) {
   const t = useTranslations('admin.reports');
   const tr = useTranslations('reports');
-  const format = useFormatter();
+  const { day } = useDates();
   const api = useApi();
   const queryClient = useQueryClient();
   const errorMessage = useErrorMessage();
-  const Icon = TARGET_ICON[report.target.type];
 
   const change = useMutation({
     mutationFn: async (status: Status) =>
@@ -63,46 +61,35 @@ function ReportCard({ report }: { report: BackofficeReportDto }) {
     },
   });
 
+  const more = MORE[report.status];
   return (
     <article
       aria-label={`${report.course.title}: ${report.target.label}`}
-      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-5 shadow-soft"
+      className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex min-w-0 gap-3">
-          <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
-          <div className="flex min-w-0 flex-col gap-0.5">
-            <Link
-              href={routes.course(report.course.id)}
-              className="text-sm text-text-muted underline-offset-4 hover:text-text hover:underline"
-            >
-              {report.course.title}
-            </Link>
-            <span className="font-semibold break-words">
-              {tr(`target.${report.target.type}`)}: {report.target.label}
-            </span>
-          </div>
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <span className="font-medium">{tr(`category.${report.category}`)}</span>
+          <ReportStatus status={report.status} />
         </div>
-        <ReportStatusBadge status={report.status} />
+        <p className="text-ui break-words whitespace-pre-line">{report.description}</p>
+        <p className="text-sm break-words text-text-muted">
+          <Link href={routes.course(report.course.id)} className={TEXT_LINK}>
+            {report.course.title}
+          </Link>
+          ,{' '}
+          {report.target.type === 'LESSON'
+            ? report.target.label
+            : `${tr(`target.${report.target.type}`)}: ${report.target.label}`}
+          , {day(report.createdAt)}
+          {report.resolvedAt ? `. ${t('closedOn', { date: day(report.resolvedAt) })}` : null}
+        </p>
       </div>
-      <div className="flex flex-wrap items-center gap-2 text-sm text-text-muted">
-        <Badge>{tr(`category.${report.category}`)}</Badge>
-        <span>{format.dateTime(new Date(report.createdAt), { dateStyle: 'medium' })}</span>
-        {report.resolvedAt ? (
-          <span>
-            ·{' '}
-            {t('closedOn', {
-              date: format.dateTime(new Date(report.resolvedAt), { dateStyle: 'medium' }),
-            })}
-          </span>
-        ) : null}
-      </div>
-      <p className="break-words whitespace-pre-line">{report.description}</p>
-      <div className="flex flex-wrap gap-2 border-t border-border pt-3">
+      <div className="flex shrink-0 flex-wrap gap-2">
         {NEXT[report.status].map((status) => (
           <Button
             key={status}
-            variant={status === 'RESOLVED' ? 'primary' : 'outline'}
+            variant={status === 'RESOLVED' || status === 'IN_REVIEW' ? 'primary' : 'outline'}
             loading={change.isPending && change.variables === status}
             disabled={change.isPending}
             onClick={() => {
@@ -112,6 +99,22 @@ function ReportCard({ report }: { report: BackofficeReportDto }) {
             {t(`actions.${status}`)}
           </Button>
         ))}
+        {more ? (
+          <RowMenu label={t('more')} disabled={change.isPending}>
+            <DropdownMenuItem
+              onSelect={() => {
+                change.mutate(more);
+              }}
+            >
+              {more === 'RESOLVED' ? (
+                <Check aria-hidden="true" />
+              ) : (
+                <RotateCcw aria-hidden="true" />
+              )}
+              {t(`actions.${more}`)}
+            </DropdownMenuItem>
+          </RowMenu>
+        ) : null}
       </div>
     </article>
   );
@@ -121,36 +124,36 @@ function ReportCard({ report }: { report: BackofficeReportDto }) {
 export function ReportsPage({ filter, page }: { filter: ReportFilter; page: number }) {
   const t = useTranslations('admin');
   const reports = useReportList(filter, page);
+  const open = useWaitingCounts().reports.count;
 
   return (
-    <PageContainer size="narrow">
+    <PageContainer>
       <PageHeader title={t('reports.title')} description={t('reports.intro')} />
       <FilterTabs
         label={t('reports.filterLabel')}
         pathname={routes.reports}
         param="status"
         current={filter}
-        tabs={REPORT_FILTERS.map((value) => ({ value, label: t(`reports.tabs.${value}`) }))}
+        tabs={REPORT_FILTERS.map((value) => ({
+          value,
+          label: t(`reports.tabs.${value}`),
+          count: value === 'OPEN' ? open : undefined,
+        }))}
       />
       {reports.isPending ? (
         <ListSkeleton height="h-40" />
       ) : reports.isError ? (
         <LoadError title={t('list.loadError')} onRetry={() => void reports.refetch()} />
       ) : reports.data.items.length === 0 ? (
-        <EmptyLine>{t(`reports.empty.${filter}`)}</EmptyLine>
+        <EmptyList title={t(`reports.empty.${filter}`)} />
       ) : (
         <>
-          <div aria-busy={reports.isFetching} className="flex flex-col gap-4">
+          <div aria-busy={reports.isFetching} className={ROWS}>
             {reports.data.items.map((report) => (
               <ReportCard key={report.id} report={report} />
             ))}
           </div>
-          <Pager
-            pathname={routes.reports}
-            query={{ status: filter }}
-            page={page}
-            totalPages={reports.data.meta.totalPages}
-          />
+          <Pager pathname={routes.reports} query={{ status: filter }} meta={reports.data.meta} />
         </>
       )}
     </PageContainer>

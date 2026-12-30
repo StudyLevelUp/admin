@@ -17,7 +17,7 @@ import {
 import { Input, Label } from '@/ui/components/form-controls';
 import { toast } from '@/ui/components/toaster';
 import { useQueryClient } from '@tanstack/react-query';
-import { Check, Copy, UserPlus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -36,18 +36,16 @@ function InviteResult({
 }) {
   const t = useTranslations('admin.tutors.invite');
   const format = useFormatter();
-  const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(invite.inviteUrl);
-      setCopied(true);
       toast.success(t('copied'));
     } catch {
       toast.error(t('copyFailed'));
     }
   };
   return (
-    <div className="flex flex-col gap-4">
+    <div className="mt-1 flex flex-col gap-4">
       <DialogDescription>
         {t('doneText', {
           email: invite.email,
@@ -67,20 +65,15 @@ function InviteResult({
             }}
           />
           <Button type="button" onClick={() => void copy()} className="shrink-0">
-            {copied ? (
-              <Check aria-hidden="true" className="size-4" />
-            ) : (
-              <Copy aria-hidden="true" className="size-4" />
-            )}
             {t('copy')}
           </Button>
         </div>
       </div>
-      <DialogFooter>
+      <DialogFooter className="mt-1">
         <Button type="button" variant="outline" onClick={onAnother}>
           {t('another')}
         </Button>
-        <Button type="button" onClick={onDone}>
+        <Button type="button" variant="outline" onClick={onDone}>
           {t('done')}
         </Button>
       </DialogFooter>
@@ -130,17 +123,18 @@ export function InviteDialog() {
   return (
     <>
       <Button
+        variant="highlight"
         onClick={() => {
           reset();
           setOpen(true);
         }}
       >
-        <UserPlus aria-hidden="true" className="size-4" />
+        <Plus aria-hidden="true" className="size-4" />
         {t('button')}
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent closeLabel={tc('close')}>
-          <DialogTitle>{invite ? t('doneTitle') : t('title')}</DialogTitle>
+          <DialogTitle className="pr-10">{invite ? t('doneTitle') : t('title')}</DialogTitle>
           {invite ? (
             <InviteResult
               invite={invite}
@@ -153,7 +147,7 @@ export function InviteDialog() {
             <form
               noValidate
               onSubmit={(event) => void onSubmit(event)}
-              className="flex flex-col gap-4"
+              className="mt-1 flex flex-col gap-4"
             >
               <DialogDescription>{t('text')}</DialogDescription>
               <FormAlert message={formError} />
@@ -169,7 +163,7 @@ export function InviteDialog() {
                   />
                 )}
               </FormField>
-              <DialogFooter>
+              <DialogFooter className="mt-1">
                 <Button
                   type="button"
                   variant="outline"
