@@ -50,7 +50,13 @@ export default async function LocaleLayout({ children }: { children: ReactNode }
   if (!hasLocale(routing.locales, locale)) notFound();
 
   return (
-    <html lang={locale} className={`${notoSans.variable} ${notoSansSinhala.variable}`}>
+    // The app has its own English and Sinhala. A browser translating the page
+    // rewrites text under React and crashes the next update (removeChild).
+    <html
+      lang={locale}
+      translate="no"
+      className={`${notoSans.variable} ${notoSansSinhala.variable}`}
+    >
       <body>
         <NextIntlClientProvider>
           <Providers>{children}</Providers>
