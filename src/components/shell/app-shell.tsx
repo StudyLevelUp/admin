@@ -102,8 +102,8 @@ function BrandLink({ onNavigate }: { onNavigate?: () => void }) {
       aria-label={brand.apps.admin}
       className="flex min-h-11 items-center gap-2 rounded-control"
     >
-      <Logo name={brand.name} className="h-6" />
-      <span className="rounded-chip border border-border-strong px-2 py-px text-[0.8125rem] font-medium text-text">
+      <Logo name={brand.name} className="h-6 lg:h-5" />
+      <span className="rounded-chip border border-border-strong px-2 py-px text-[0.8125rem] font-medium text-text lg:px-1.5 lg:text-xs">
         {t('badge')}
       </span>
     </Link>
@@ -149,7 +149,10 @@ function NavLink({
   );
 }
 
-/** Side menu content, shared by the desktop column and the phone drawer. */
+/**
+ * Side menu content, shared by the desktop column and the phone drawer. One measure in the three apps:
+ * icons at 28 px, words at 58 px, numbers and arrows end at 220 px; the account row follows it.
+ */
 function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const t = useTranslations('admin.shell');
   const counts = useWaitingCounts();
@@ -162,7 +165,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   };
   return (
     <div className="flex min-h-full flex-col px-4 pt-6 pb-5">
-      <div className="px-3 pb-3">
+      <div className="px-3 pb-4">
         <BrandLink onNavigate={onNavigate} />
       </div>
       <nav aria-label={t('mainNav')} className="flex flex-1 flex-col gap-3 pb-4">
@@ -208,9 +211,9 @@ function AccountMenu({ variant }: { variant: 'sidebar' | 'avatar' }) {
       {variant === 'sidebar' ? (
         <DropdownMenuTrigger
           aria-label={tn('account')}
-          className="flex min-h-13 w-full items-center gap-2.5 rounded-inner px-2 text-left transition-colors hover:bg-surface-muted data-[state=open]:bg-surface-muted"
+          className="flex min-h-11 w-full items-center gap-[7px] rounded-inner pr-3 pl-[7px] text-left transition-colors hover:bg-surface-muted data-[state=open]:bg-surface-muted"
         >
-          <TutorAvatar name={name} photoUrl={null} size="xsm" />
+          <TutorAvatar name={name} photoUrl={null} size="menu" />
           <span className="min-w-0 flex-1 truncate text-base font-medium md:text-sm">
             {firstName(user) ?? name}
           </span>
