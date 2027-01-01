@@ -22,11 +22,3 @@ export function subjectName(
 ): string {
   return locale === 'en' ? subject.nameEn : subject.nameSi;
 }
-
-/** Syllabus labels have an optional English title. */
-export function syllabusTitle(
-  label: { titleSi: string; titleEn: string | null },
-  locale: Locale | (string & {}),
-): string {
-  return locale === 'en' && label.titleEn ? label.titleEn : label.titleSi;
-}
