@@ -9,6 +9,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { CARD, EmptyCard } from '@/components/common/section';
 import { VideoPlayer } from './video-player';
+import { VideoQuestions } from './video-questions';
 
 function duration(seconds: number | null): string | null {
   if (seconds === null) return null;
@@ -49,6 +50,9 @@ function LessonRow({
     lesson.isFreePreview ? t('free') : null,
     lesson.visibility === 'DRAFT' ? t('draft') : null,
     lesson.quizCount > 0 ? t('quizzes', { count: lesson.quizCount }) : null,
+    lesson.videoQuestionCount > 0
+      ? t('videoQuestions', { count: lesson.videoQuestionCount })
+      : null,
     lesson.pastPaperQuestionCount > 0
       ? t('questions', { count: lesson.pastPaperQuestionCount })
       : null,
@@ -141,11 +145,14 @@ export function CurriculumView({ curriculum }: { curriculum: CurriculumDto }) {
         <DialogContent
           closeLabel={tc('close')}
           aria-describedby={undefined}
-          className="sm:max-w-3xl"
+          className="max-h-[92dvh] overflow-y-auto sm:max-w-3xl"
         >
           <DialogTitle className="mb-4 pr-10">{playing?.title}</DialogTitle>
           {playing?.videoId ? (
             <VideoPlayer videoId={playing.videoId} label={t('player.label')} />
+          ) : null}
+          {playing && playing.videoQuestionCount > 0 ? (
+            <VideoQuestions lessonId={playing.id} />
           ) : null}
         </DialogContent>
       </Dialog>

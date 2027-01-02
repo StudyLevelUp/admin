@@ -8,6 +8,7 @@ export const queryKeys = {
   submissions: ['bo-submissions'] as const,
   course: (courseId: string) => ['bo-course', courseId] as const,
   playback: (videoId: string) => ['bo-playback', videoId] as const,
+  videoQuestions: (lessonId: string) => ['video-questions', lessonId] as const,
   reviews: ['bo-reviews'] as const,
   reports: ['bo-reports'] as const,
   feedback: ['bo-feedback'] as const,

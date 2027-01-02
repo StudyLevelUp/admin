@@ -61,6 +61,280 @@
         ]
       }
     },
+    "/api/v1/tutor/video-uploads/options": {
+      "get": {
+        "description": "Ask before each upload. `storage`: POST /tutor/video-uploads (resumable parts). `mux`: POST /tutor/video-uploads/direct.",
+        "operationId": "TutorVideosController_options_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoUploadOptionsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or expired access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or permission not granted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "How to upload a video: to our storage or straight to Mux",
+        "tags": [
+          "Tutor: video uploads"
+        ]
+      }
+    },
+    "/api/v1/tutor/video-uploads/direct": {
+      "post": {
+        "description": "Creates the video (UPLOADING) and a one-time Mux upload link. PUT the file to `uploadUrl`, then poll GET /tutor/videos/{videoId}: PROCESSING once Mux has the file, then READY. Attach it to a lesson once it is PROCESSING or READY.",
+        "operationId": "TutorVideosController_initiateDirect_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InitiateVideoUploadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectVideoUploadDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or expired access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or permission not granted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "DIRECT_UPLOAD_DISABLED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Start a direct upload to Mux (MUX_DIRECT_UPLOAD)",
+        "tags": [
+          "Tutor: video uploads"
+        ]
+      }
+    },
+    "/api/v1/tutor/video-uploads/direct/{videoId}/complete": {
+      "post": {
+        "description": "Call after the browser has sent the whole file. Safe to retry. Returns the video status: UPLOADING while Mux is still receiving the file (call again in a few seconds), then PROCESSING or READY.",
+        "operationId": "TutorVideosController_completeDirect_v1",
+        "parameters": [
+          {
+            "name": "videoId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoStatusDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or expired access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or permission not granted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "UPLOAD_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Tell the API a direct upload to Mux has finished",
+        "tags": [
+          "Tutor: video uploads"
+        ]
+      }
+    },
+    "/api/v1/tutor/video-uploads/direct/{videoId}/abort": {
+      "post": {
+        "operationId": "TutorVideosController_abortDirect_v1",
+        "parameters": [
+          {
+            "name": "videoId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "Missing or expired access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or permission not granted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "UPLOAD_SESSION_CLOSED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Cancel a direct upload Mux has not received yet; the video is deleted",
+        "tags": [
+          "Tutor: video uploads"
+        ]
+      }
+    },
     "/api/v1/tutor/video-uploads": {
       "post": {
         "description": "Creates the video (UPLOADING) and an S3 multipart upload. Request part URLs, PUT each part directly to storage, then complete. Attach the video to a lesson or as the course preview afterwards.",
@@ -617,17 +891,7 @@
     "/api/v1/auth/student/register": {
       "post": {
         "operationId": "AuthController_registerStudent_v1",
-        "parameters": [
-          {
-            "name": "x-client-type",
-            "in": "header",
-            "description": "Send \"mobile\" to also receive/send the refresh token in the body",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
+        "parameters": [],
         "requestBody": {
           "required": true,
           "content": {
@@ -639,12 +903,12 @@
           }
         },
         "responses": {
-          "201": {
+          "202": {
             "description": "",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AuthResponseDto"
+                  "$ref": "#/components/schemas/SignupStartedDto"
                 }
               }
             }
@@ -668,9 +932,195 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "EMAIL_NOT_SENT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
           }
         },
-        "summary": "Register a student account and sign in [S-AUTH-01, S-AUTH-06]",
+        "summary": "Start a student sign-up; emails a 6-digit code [S-AUTH-01]",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/student/register/resend": {
+      "post": {
+        "operationId": "AuthController_resendSignupCode_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResendSignupCodeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignupStartedDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "AUTH_SIGNUP_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Email a new sign-up code [S-AUTH-01]",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/student/register/verify": {
+      "post": {
+        "operationId": "AuthController_verifySignup_v1",
+        "parameters": [
+          {
+            "name": "x-client-type",
+            "in": "header",
+            "description": "Send \"mobile\" to also receive/send the refresh token in the body",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifySignupDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "AUTH_VERIFICATION_CODE_INVALID or AUTH_SIGNUP_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ACCOUNT_ALREADY_EXISTS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Finish the sign-up with the code and sign in [S-AUTH-01, S-AUTH-06]",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/student/google": {
+      "post": {
+        "operationId": "AuthController_googleSignIn_v1",
+        "parameters": [
+          {
+            "name": "x-client-type",
+            "in": "header",
+            "description": "Send \"mobile\" to also receive/send the refresh token in the body",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GoogleSignInDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_GOOGLE_FAILED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_GOOGLE_NOT_STUDENT or AUTH_ACCOUNT_SUSPENDED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Sign in with Google; creates the student the first time [S-AUTH-01]",
         "tags": [
           "auth"
         ]
@@ -1500,7 +1950,7 @@
             "name": "q",
             "required": false,
             "in": "query",
-            "description": "Search course titles, tutor names and topics (Sinhala or English)",
+            "description": "Search in Sinhala, English or both: every word must be found in the course (title, descriptions, subject, tutor, exam year, medium or outline). Sinhala joiners and case are ignored; short subject names such as \"maths\" match.",
             "schema": {
               "example": "චලිතය",
               "type": "string"
@@ -1515,6 +1965,32 @@
               "minimum": 1,
               "maximum": 32767,
               "type": "number"
+            }
+          },
+          {
+            "name": "examYear",
+            "required": false,
+            "in": "query",
+            "description": "Filter by A/L exam year",
+            "schema": {
+              "minimum": 2020,
+              "maximum": 2100,
+              "example": 2027,
+              "type": "number"
+            }
+          },
+          {
+            "name": "medium",
+            "required": false,
+            "in": "query",
+            "description": "Filter by teaching medium",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SINHALA",
+                "ENGLISH",
+                "TAMIL"
+              ]
             }
           },
           {
@@ -11464,6 +11940,549 @@
         ]
       }
     },
+    "/api/v1/tutor/lessons/{lessonId}/video-questions": {
+      "get": {
+        "operationId": "TutorVideoQuestionsController_list_v1",
+        "parameters": [
+          {
+            "name": "lessonId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonVideoQuestionsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or expired access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or permission not granted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Questions inside a lesson's video, in time order, with results",
+        "tags": [
+          "Tutor: questions in a video"
+        ]
+      },
+      "post": {
+        "operationId": "TutorVideoQuestionsController_create_v1",
+        "parameters": [
+          {
+            "name": "lessonId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoQuestionInputDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonVideoQuestionsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or expired access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or permission not granted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "VIDEO_QUESTION_TIME_TAKEN, VIDEO_NOT_READY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Add a question at a time of the video",
+        "tags": [
+          "Tutor: questions in a video"
+        ]
+      }
+    },
+    "/api/v1/tutor/lessons/{lessonId}/video-questions/confirm-times": {
+      "post": {
+        "operationId": "TutorVideoQuestionsController_confirmTimes_v1",
+        "parameters": [
+          {
+            "name": "lessonId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonVideoQuestionsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or expired access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or permission not granted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "VIDEO_NOT_READY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Keep the times after the video was replaced",
+        "tags": [
+          "Tutor: questions in a video"
+        ]
+      }
+    },
+    "/api/v1/tutor/lessons/{lessonId}/video-questions/{questionId}": {
+      "put": {
+        "operationId": "TutorVideoQuestionsController_update_v1",
+        "parameters": [
+          {
+            "name": "lessonId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "questionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoQuestionInputDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonVideoQuestionsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or expired access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or permission not granted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "VIDEO_QUESTION_TIME_TAKEN, VIDEO_NOT_READY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Save a changed question",
+        "tags": [
+          "Tutor: questions in a video"
+        ]
+      },
+      "delete": {
+        "operationId": "TutorVideoQuestionsController_remove_v1",
+        "parameters": [
+          {
+            "name": "lessonId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "questionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonVideoQuestionsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or expired access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or permission not granted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Delete a question with the students' answers",
+        "tags": [
+          "Tutor: questions in a video"
+        ]
+      }
+    },
+    "/api/v1/student/lessons/{lessonId}/video-questions/{questionId}/answer": {
+      "post": {
+        "description": "Returns the right answer and why. The first answer counts; another one returns the same result.",
+        "operationId": "StudentVideoQuestionsController_answer_v1",
+        "parameters": [
+          {
+            "name": "lessonId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "questionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerVideoQuestionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoQuestionResultDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or expired access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or permission not granted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found or not visible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Answer a question inside the video",
+        "tags": [
+          "Student: course player"
+        ]
+      }
+    },
+    "/api/v1/backoffice/lessons/{lessonId}/video-questions": {
+      "get": {
+        "operationId": "BackofficeVideoQuestionsController_list_v1",
+        "parameters": [
+          {
+            "name": "lessonId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonVideoQuestionsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or expired access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or permission not granted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Questions inside a lesson's video while reviewing a course",
+        "tags": [
+          "Back office: courses"
+        ]
+      }
+    },
     "/api/v1/tutor/lessons/{lessonId}/past-paper-questions": {
       "get": {
         "operationId": "PastPaperQuestionsController_list_v1",
@@ -14702,6 +15721,38 @@
           "requestId"
         ]
       },
+      "VideoUploadOptionsDto": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "enum": [
+              "storage",
+              "mux"
+            ],
+            "type": "string",
+            "description": "`storage`: resumable upload to our storage (POST /tutor/video-uploads). `mux`: POST /tutor/video-uploads/direct, then PUT the file to Mux."
+          },
+          "maxSizeBytes": {
+            "type": "number",
+            "example": 4294967296
+          },
+          "allowedTypes": {
+            "example": [
+              "video/mp4",
+              "video/quicktime"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "method",
+          "maxSizeBytes",
+          "allowedTypes"
+        ]
+      },
       "InitiateVideoUploadDto": {
         "type": "object",
         "properties": {
@@ -14733,6 +15784,88 @@
           "fileName",
           "mimeType",
           "sizeBytes"
+        ]
+      },
+      "DirectVideoUploadDto": {
+        "type": "object",
+        "properties": {
+          "videoId": {
+            "type": "string",
+            "example": "42",
+            "description": "Video id (UPLOADING); poll GET /tutor/videos/{videoId} for its status"
+          },
+          "uploadUrl": {
+            "type": "string",
+            "description": "PUT the file here from the tutor app (no auth header). Large files may be sent in chunks with Content-Range, e.g. with @mux/upchunk, which also resumes after a dropped connection."
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "The link stops accepting the file after this time"
+          }
+        },
+        "required": [
+          "videoId",
+          "uploadUrl",
+          "expiresAt"
+        ]
+      },
+      "VideoStatusDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "42"
+          },
+          "status": {
+            "enum": [
+              "UPLOADING",
+              "PROCESSING",
+              "READY",
+              "FAILED"
+            ],
+            "type": "string"
+          },
+          "failureReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "durationSeconds": {
+            "type": "number",
+            "nullable": true
+          },
+          "qualities": {
+            "example": [
+              "360p",
+              "720p"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "thumbnailUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "fileName": {
+            "type": "string",
+            "nullable": true
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "failureReason",
+          "durationSeconds",
+          "qualities",
+          "thumbnailUrl",
+          "fileName",
+          "updatedAt"
         ]
       },
       "UploadedPartDto": {
@@ -14899,64 +16032,6 @@
           }
         }
       },
-      "VideoStatusDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "example": "42"
-          },
-          "status": {
-            "enum": [
-              "UPLOADING",
-              "PROCESSING",
-              "READY",
-              "FAILED"
-            ],
-            "type": "string"
-          },
-          "failureReason": {
-            "type": "string",
-            "nullable": true
-          },
-          "durationSeconds": {
-            "type": "number",
-            "nullable": true
-          },
-          "qualities": {
-            "example": [
-              "360p",
-              "720p"
-            ],
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "thumbnailUrl": {
-            "type": "string",
-            "nullable": true
-          },
-          "fileName": {
-            "type": "string",
-            "nullable": true
-          },
-          "updatedAt": {
-            "format": "date-time",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "status",
-          "failureReason",
-          "durationSeconds",
-          "qualities",
-          "thumbnailUrl",
-          "fileName",
-          "updatedAt"
-        ]
-      },
       "PlaybackDto": {
         "type": "object",
         "properties": {
@@ -15095,13 +16170,7 @@
             "maxLength": 254,
             "format": "email",
             "example": "kasun@example.com",
-            "description": "Email and/or mobile is required"
-          },
-          "mobile": {
-            "type": "string",
-            "maxLength": 20,
-            "example": "0771234567",
-            "description": "Sri Lankan mobile; stored as +947XXXXXXXX"
+            "description": "A 6-digit code is sent here"
           },
           "password": {
             "type": "string",
@@ -15134,6 +16203,63 @@
             ],
             "type": "string",
             "default": "SI"
+          }
+        },
+        "required": [
+          "fullName",
+          "email",
+          "password"
+        ]
+      },
+      "SignupStartedDto": {
+        "type": "object",
+        "properties": {
+          "signupToken": {
+            "type": "string",
+            "description": "Send back with the code; keep it on this device"
+          },
+          "email": {
+            "type": "string",
+            "example": "kasun@example.com"
+          },
+          "resendAfterSeconds": {
+            "type": "number",
+            "example": 60,
+            "description": "When a new code can be asked for"
+          }
+        },
+        "required": [
+          "signupToken",
+          "email",
+          "resendAfterSeconds"
+        ]
+      },
+      "ResendSignupCodeDto": {
+        "type": "object",
+        "properties": {
+          "signupToken": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{32,128}$",
+            "description": "From POST /auth/student/register"
+          }
+        },
+        "required": [
+          "signupToken"
+        ]
+      },
+      "VerifySignupDto": {
+        "type": "object",
+        "properties": {
+          "signupToken": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{32,128}$",
+            "description": "From POST /auth/student/register"
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^\\d{6}$",
+            "example": "482913",
+            "description": "6-digit code sent by email"
           },
           "rememberMe": {
             "type": "boolean",
@@ -15142,8 +16268,8 @@
           }
         },
         "required": [
-          "fullName",
-          "password"
+          "signupToken",
+          "code"
         ]
       },
       "MeResponseDto": {
@@ -15207,6 +16333,10 @@
             "nullable": true,
             "description": "Only ever returned to the account owner"
           },
+          "hasPassword": {
+            "type": "boolean",
+            "description": "False for an account that only signs in with Google"
+          },
           "createdAt": {
             "format": "date-time",
             "type": "string"
@@ -15217,6 +16347,7 @@
           "role",
           "accountStatus",
           "preferredLanguage",
+          "hasPassword",
           "createdAt"
         ]
       },
@@ -15263,6 +16394,32 @@
           "sessionId",
           "refreshTokenExpiresAt",
           "user"
+        ]
+      },
+      "GoogleSignInDto": {
+        "type": "object",
+        "properties": {
+          "credential": {
+            "type": "string",
+            "maxLength": 4096,
+            "description": "ID token from Google Identity Services"
+          },
+          "preferredLanguage": {
+            "enum": [
+              "SI",
+              "EN"
+            ],
+            "type": "string",
+            "default": "SI",
+            "description": "New accounts"
+          },
+          "rememberMe": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "credential"
         ]
       },
       "StudentLoginDto": {
@@ -15438,7 +16595,8 @@
         "properties": {
           "password": {
             "type": "string",
-            "maxLength": 128
+            "maxLength": 128,
+            "description": "Required unless the account has no password (Google)"
           },
           "confirmation": {
             "type": "string",
@@ -15447,7 +16605,6 @@
           }
         },
         "required": [
-          "password",
           "confirmation"
         ]
       },
@@ -17255,6 +18412,92 @@
           "syllabusSubunit"
         ]
       },
+      "StudentVideoQuestionOptionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "42"
+          },
+          "optionText": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "optionText"
+        ]
+      },
+      "VideoQuestionResultDto": {
+        "type": "object",
+        "properties": {
+          "questionId": {
+            "type": "string",
+            "example": "42"
+          },
+          "selectedOptionId": {
+            "type": "string",
+            "example": "42"
+          },
+          "correctOptionId": {
+            "type": "string",
+            "example": "42"
+          },
+          "isCorrect": {
+            "type": "boolean"
+          },
+          "explanation": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "questionId",
+          "selectedOptionId",
+          "correctOptionId",
+          "isCorrect",
+          "explanation"
+        ]
+      },
+      "StudentVideoQuestionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "42"
+          },
+          "startSeconds": {
+            "type": "number",
+            "description": "The video stops here"
+          },
+          "questionText": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StudentVideoQuestionOptionDto"
+            }
+          },
+          "result": {
+            "nullable": true,
+            "description": "The student's answer; null until answered",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VideoQuestionResultDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "startSeconds",
+          "questionText",
+          "options",
+          "result"
+        ]
+      },
       "PastPaperQuestionDto": {
         "type": "object",
         "properties": {
@@ -17479,6 +18722,13 @@
               "$ref": "#/components/schemas/ChapterDto"
             }
           },
+          "videoQuestions": {
+            "description": "The video stops at these times and asks, in time order",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StudentVideoQuestionDto"
+            }
+          },
           "ppqDisplayMode": {
             "enum": [
               "ON_SCREEN",
@@ -17541,6 +18791,7 @@
           "syllabusLabels",
           "video",
           "chapters",
+          "videoQuestions",
           "ppqDisplayMode",
           "pastPaperQuestions",
           "questionDocument",
@@ -20987,6 +22238,10 @@
           },
           "quizCount": {
             "type": "number"
+          },
+          "videoQuestionCount": {
+            "type": "number",
+            "description": "Questions inside the video"
           }
         },
         "required": [
@@ -21000,7 +22255,8 @@
           "durationSeconds",
           "attachmentCount",
           "pastPaperQuestionCount",
-          "quizCount"
+          "quizCount",
+          "videoQuestionCount"
         ]
       },
       "TutorSubunitDto": {
@@ -21488,6 +22744,161 @@
             "minimum": 1
           }
         }
+      },
+      "TutorVideoQuestionOptionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "42"
+          },
+          "optionText": {
+            "type": "string"
+          },
+          "isCorrect": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "optionText",
+          "isCorrect"
+        ]
+      },
+      "TutorVideoQuestionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "42"
+          },
+          "startSeconds": {
+            "type": "number"
+          },
+          "questionText": {
+            "type": "string"
+          },
+          "explanation": {
+            "type": "string",
+            "nullable": true
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TutorVideoQuestionOptionDto"
+            }
+          },
+          "needsTimeCheck": {
+            "type": "boolean",
+            "description": "The time was set for another video. Students do not see the question until it is checked."
+          },
+          "answerCount": {
+            "type": "number",
+            "description": "Students who answered"
+          },
+          "correctCount": {
+            "type": "number",
+            "description": "Students who answered correctly"
+          }
+        },
+        "required": [
+          "id",
+          "startSeconds",
+          "questionText",
+          "explanation",
+          "options",
+          "needsTimeCheck",
+          "answerCount",
+          "correctCount"
+        ]
+      },
+      "LessonVideoQuestionsDto": {
+        "type": "object",
+        "properties": {
+          "lessonId": {
+            "type": "string",
+            "example": "42"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TutorVideoQuestionDto"
+            }
+          }
+        },
+        "required": [
+          "lessonId",
+          "questions"
+        ]
+      },
+      "VideoQuestionOptionInputDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id of an existing answer: keep it, so answers students already gave stay"
+          },
+          "optionText": {
+            "type": "string",
+            "maxLength": 300,
+            "example": "5 m/s²"
+          },
+          "isCorrect": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "optionText",
+          "isCorrect"
+        ]
+      },
+      "VideoQuestionInputDto": {
+        "type": "object",
+        "properties": {
+          "startSeconds": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 86400,
+            "example": 400,
+            "description": "The video stops here (seconds from the start); less than its length"
+          },
+          "questionText": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "explanation": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1000,
+            "description": "Why the right answer is right; shown after answering"
+          },
+          "options": {
+            "minItems": 2,
+            "maxItems": 5,
+            "description": "All answers, in order; exactly one is correct",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VideoQuestionOptionInputDto"
+            }
+          }
+        },
+        "required": [
+          "startSeconds",
+          "questionText",
+          "options"
+        ]
+      },
+      "AnswerVideoQuestionDto": {
+        "type": "object",
+        "properties": {
+          "optionId": {
+            "type": "string",
+            "description": "The chosen answer"
+          }
+        },
+        "required": [
+          "optionId"
+        ]
       },
       "LinkedChapterDto": {
         "type": "object",

@@ -90,6 +90,7 @@
       "VIDEO_IN_USE": "මේ වීඩියෝව දැනටමත් වෙනත් තැනක භාවිත කරනවා.",
       "UPLOAD_INVALID": "උඩුගත කිරීම අසම්පූර්ණයි. ගොනුව ආයෙත් උඩුගත කරලා බලන්න.",
       "CHAPTER_TIME_TAKEN": "මේ වෙලාවේ තවත් පරිච්ඡේදයක් පටන් ගන්නවා. වෙනත් වෙලාවක් තෝරන්න.",
+      "VIDEO_QUESTION_TIME_TAKEN": "මේ වෙලාවේ තවත් ප්‍රශ්නයක් තියෙනවා. වෙනත් වෙලාවක් තෝරන්න.",
       "PAST_PAPER_QUESTION_EXISTS": "ඒ වසරේ ඒ ප්‍රශ්නය මේ පාඩමේ දැනටමත් තියෙනවා.",
       "CHAPTER_ALREADY_LINKED": "ඒ පරිච්ඡේදය දැනටමත් වෙනත් ප්‍රශ්නයකට සම්බන්ධයි.",
       "CONFLICT": "මේ අතරතුර යමක් වෙනස් වුණා. කරුණාකර නැවත උත්සාහ කරන්න.",
@@ -776,7 +777,8 @@
         "unit": "ඒකකය {number}. {title}",
         "units": "{count, plural, other {ඒකක #}}",
         "hours": "පැය {hours} මිනි. {minutes}",
-        "minutes": "මිනි. {minutes}"
+        "minutes": "මිනි. {minutes}",
+        "videoQuestions": "{count, plural, other {වීඩියෝවේ ප්‍රශ්න #}}"
       },
       "player": {
         "label": "පාඩමේ වීඩියෝව",
@@ -832,7 +834,12 @@
       "passed": "සමත්",
       "notPassed": "සමත් නැහැ",
       "passedOf": "{count}න් {passed}ක් සමත්",
-      "ratingValue": "{rating}, {count, plural, other {ශ්‍රේණිගත කිරීම් #}}"
+      "ratingValue": "{rating}, {count, plural, other {ශ්‍රේණිගත කිරීම් #}}",
+      "videoQuestions": {
+        "title": "වීඩියෝවේ ප්‍රශ්න",
+        "right": "නිවැරදි පිළිතුර",
+        "loadError": "ප්‍රශ්න පූරණය කරන්න බැරි වුණා."
+      }
     },
     "reviews": {
       "metaTitle": "සිසු සමාලෝචන",

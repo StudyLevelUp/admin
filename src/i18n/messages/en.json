@@ -89,6 +89,7 @@
       "VIDEO_IN_USE": "This video is already used somewhere else.",
       "UPLOAD_INVALID": "The upload is incomplete. Try uploading the file again.",
       "CHAPTER_TIME_TAKEN": "Another chapter already starts at this time. Choose a different time.",
+      "VIDEO_QUESTION_TIME_TAKEN": "Another question already stops the video at this time. Choose a different time.",
       "PAST_PAPER_QUESTION_EXISTS": "This lesson already has that question from that year.",
       "CHAPTER_ALREADY_LINKED": "That chapter is already linked to another question.",
       "CONFLICT": "Something changed meanwhile. Please try again.",
@@ -775,7 +776,8 @@
         "unit": "Unit {number}. {title}",
         "units": "{count, plural, one {# unit} other {# units}}",
         "hours": "{hours} h {minutes} min",
-        "minutes": "{minutes} min"
+        "minutes": "{minutes} min",
+        "videoQuestions": "{count, plural, one {# question in the video} other {# questions in the video}}"
       },
       "player": {
         "label": "Lesson video",
@@ -831,7 +833,12 @@
       "passed": "Passed",
       "notPassed": "Not passed",
       "passedOf": "{passed} of {count} passed",
-      "ratingValue": "{rating} from {count, plural, one {# rating} other {# ratings}}"
+      "ratingValue": "{rating} from {count, plural, one {# rating} other {# ratings}}",
+      "videoQuestions": {
+        "title": "Questions in the video",
+        "right": "right answer",
+        "loadError": "We couldn't load the questions."
+      }
     },
     "reviews": {
       "metaTitle": "Student reviews",
