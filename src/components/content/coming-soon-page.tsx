@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { unwrap, type BackofficeComingSoonDto } from '@/api/core';
 import { useApi } from '@/api/core/react';
 import { FormAlert, FormField } from '@/shared/components/form-field';
+import { useDateFormat } from '@/lib/use-date-format';
 import { subjectName } from '@/shared/lib/format';
 import { useErrorMessage } from '@/shared/lib/use-error-message';
 import { Button } from '@/ui/components/button';
@@ -19,7 +20,7 @@ import { Checkbox, Input, Select, Textarea } from '@/ui/components/form-controls
 import { toast } from '@/ui/components/toaster';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Plus } from 'lucide-react';
-import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
@@ -190,7 +191,7 @@ export function ComingSoonPage() {
   const tv = useTranslations('admin.content');
   const tc = useTranslations('common');
   const locale = useLocale();
-  const format = useFormatter();
+  const formatDate = useDateFormat();
   const api = useApi();
   const queryClient = useQueryClient();
   const errorMessage = useErrorMessage();
@@ -292,7 +293,7 @@ export function ComingSoonPage() {
                 note={
                   item.expectedLaunch
                     ? t('expected', {
-                        month: format.dateTime(new Date(`${item.expectedLaunch}T00:00:00Z`), {
+                        month: formatDate(`${item.expectedLaunch}T00:00:00Z`, {
                           month: 'long',
                           year: 'numeric',
                           timeZone: 'UTC',

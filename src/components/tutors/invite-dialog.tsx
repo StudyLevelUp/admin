@@ -18,7 +18,8 @@ import { Input, Label } from '@/ui/components/form-controls';
 import { toast } from '@/ui/components/toaster';
 import { useQueryClient } from '@tanstack/react-query';
 import { Plus } from 'lucide-react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
+import { useDateFormat } from '@/lib/use-date-format';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -35,7 +36,7 @@ function InviteResult({
   onDone: () => void;
 }) {
   const t = useTranslations('admin.tutors.invite');
-  const format = useFormatter();
+  const formatDate = useDateFormat();
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(invite.inviteUrl);
@@ -49,7 +50,7 @@ function InviteResult({
       <DialogDescription>
         {t('doneText', {
           email: invite.email,
-          date: format.dateTime(new Date(invite.expiresAt), { dateStyle: 'long' }),
+          date: formatDate(invite.expiresAt, { dateStyle: 'long' }),
         })}
       </DialogDescription>
       <div className="flex flex-col gap-1.5">

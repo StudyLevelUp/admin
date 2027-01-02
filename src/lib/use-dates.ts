@@ -3,31 +3,18 @@
 import { useLocale, useNow, useTranslations } from 'next-intl';
 import { useCallback } from 'react';
 import { toDay } from './discounts';
+import { writeSinhalaDate } from './write-date';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-
-/** Many browsers have no Sinhala dates and would show English months. */
-const SINHALA_MONTHS = [
-  'ජනවාරි',
-  'පෙබරවාරි',
-  'මාර්තු',
-  'අප්‍රේල්',
-  'මැයි',
-  'ජූනි',
-  'ජූලි',
-  'අගෝස්තු',
-  'සැප්තැම්බර්',
-  'ඔක්තෝබර්',
-  'නොවැම්බර්',
-  'දෙසැම්බර්',
-];
 
 /** "30 December 2026"; in Sinhala "2026 දෙසැම්බර් 30". */
 function writeDay(date: Date, sinhala: boolean, withYear: boolean): string {
   if (sinhala) {
-    const [year, month, day] = toDay(date).split('-');
-    const text = `${SINHALA_MONTHS[Number(month) - 1] ?? ''} ${String(Number(day))}`;
-    return withYear ? `${year ?? ''} ${text}` : text;
+    return writeSinhalaDate(date, {
+      day: 'numeric',
+      month: 'long',
+      ...(withYear ? { year: 'numeric' } : {}),
+    });
   }
   return new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Colombo',
