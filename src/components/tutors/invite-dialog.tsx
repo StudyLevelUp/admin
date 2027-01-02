@@ -25,7 +25,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { queryKeys } from '@/lib/query-keys';
 
-/** The finished invitation: the link to send, ready to copy. */
+/** The finished invitation: emailed or not, with the link to copy. */
 function InviteResult({
   invite,
   onAnother,
@@ -48,7 +48,7 @@ function InviteResult({
   return (
     <div className="mt-1 flex flex-col gap-4">
       <DialogDescription>
-        {t('doneText', {
+        {t(invite.emailSent ? 'doneText' : 'failedText', {
           email: invite.email,
           date: formatDate(invite.expiresAt, { dateStyle: 'long' }),
         })}
@@ -83,8 +83,8 @@ function InviteResult({
 }
 
 /**
- * Invite a tutor (POST /backoffice/tutor-invites). There is no email
- * service, so the team copies the single-use link and sends it themselves.
+ * Invite a tutor (POST /backoffice/tutor-invites). The API emails the
+ * single-use link; the team can also copy it, for example when the email fails.
  */
 export function InviteDialog() {
   const t = useTranslations('admin.tutors.invite');
@@ -107,6 +107,8 @@ export function InviteDialog() {
     setFormError(null);
     form.reset({ email: '' });
   };
+
+  const doneTitle = invite?.emailSent ? t('doneTitle') : t('failedTitle');
 
   const onSubmit = form.handleSubmit(async ({ email }) => {
     setFormError(null);
@@ -135,7 +137,7 @@ export function InviteDialog() {
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent closeLabel={tc('close')}>
-          <DialogTitle className="pr-10">{invite ? t('doneTitle') : t('title')}</DialogTitle>
+          <DialogTitle className="pr-10">{invite ? doneTitle : t('title')}</DialogTitle>
           {invite ? (
             <InviteResult
               invite={invite}
